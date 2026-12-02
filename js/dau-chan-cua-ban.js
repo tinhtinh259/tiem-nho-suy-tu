@@ -51,23 +51,23 @@ function initDauChanTimeline() {
         },
         {
           type: "image",
-          pos: "pos-bottom-right-10",
-          w: "33vw",
-          ratio: "16 / 9",
-          src: "images/about/soul_reading.jpg",
-          alt: "Bàn đọc sách và khoảnh khắc dũng cảm",
-          depth: 22,
-          z: 2
+          pos: "pos-art-right-top",
+          w: "clamp(135px, 12.5vw, 185px)",
+          ratio: "3 / 4",
+          src: "images/concept/watering-paper-1.jpg",
+          alt: "Phác thảo tưới nước cho mầm non đầu tiên",
+          depth: 12,
+          z: 1
         },
         {
           type: "image",
-          pos: "pos-top-right-5",
-          w: "20vw",
-          ratio: "1 / 1",
-          src: "images/about/cosmic_cat.png",
-          alt: "Chú mèo nhỏ đồng hành",
-          depth: 10,
-          z: 1
+          pos: "pos-art-right-bottom",
+          w: "clamp(240px, 23vw, 330px)",
+          ratio: "3 / 4",
+          src: "images/concept/watering-paper-2.jpg",
+          alt: "Mầm non bừng sắc xanh khi được vun tưới",
+          depth: 24,
+          z: 2
         }
       ]
     },
@@ -78,11 +78,11 @@ function initDauChanTimeline() {
       tiles: [
         {
           type: "image",
-          pos: "pos-top-left",
-          w: "34vw",
-          ratio: "16 / 9",
-          src: "images/about/soul_lantern.jpg",
-          alt: "Ngọn đèn dầu trong đêm bão",
+          pos: "pos-art-left-top",
+          w: "clamp(240px, 23vw, 330px)",
+          ratio: "3 / 4",
+          src: "images/concept/watering-paper-9.jpg",
+          alt: "Cái cây trơ trụi đi qua ngày giông gió",
           depth: 14,
           z: 1
         },
@@ -100,12 +100,12 @@ function initDauChanTimeline() {
         },
         {
           type: "image",
-          pos: "pos-bottom-left-10",
-          w: "22vw",
-          ratio: "1 / 1",
-          src: "images/about/soul_writing.jpg",
-          alt: "Những nốt lặng trong đêm",
-          depth: 20,
+          pos: "pos-art-left-bottom",
+          w: "clamp(135px, 12.5vw, 185px)",
+          ratio: "3 / 4",
+          src: "images/concept/watering-paper-10.jpg",
+          alt: "Bộ rễ vẫn âm thầm bám sâu giữa bão giông",
+          depth: 22,
           z: 2
         }
       ]
@@ -129,23 +129,23 @@ function initDauChanTimeline() {
         },
         {
           type: "image",
-          pos: "pos-bottom-right",
-          w: "35vw",
-          ratio: "16 / 9",
-          src: "images/about/soft-silhouette-girl.jpg",
-          alt: "Những phác thảo âm thầm",
-          depth: 20,
-          z: 2
+          pos: "pos-art-right-top",
+          w: "clamp(135px, 12.5vw, 185px)",
+          ratio: "3 / 4",
+          src: "images/concept/watering-paper-4.jpg",
+          alt: "Cận cảnh chồi lá kiên trì lớn lên từng ngày",
+          depth: 12,
+          z: 1
         },
         {
           type: "image",
-          pos: "pos-top-right",
-          w: "20vw",
-          ratio: "1 / 1",
-          src: "images/about/soul_tree.png",
-          alt: "Cây lớn vững chãi theo năm tháng",
-          depth: 10,
-          z: 1
+          pos: "pos-art-right-bottom",
+          w: "clamp(240px, 23vw, 330px)",
+          ratio: "3 / 4",
+          src: "images/concept/watering-paper-3.jpg",
+          alt: "Những nhành cây âm thầm vươn lên trong tĩnh lặng",
+          depth: 22,
+          z: 2
         }
       ]
     },
@@ -156,11 +156,11 @@ function initDauChanTimeline() {
       tiles: [
         {
           type: "image",
-          pos: "pos-top-left-10",
-          w: "32vw",
-          ratio: "16 / 9",
-          src: "images/about/soul_letter.jpg",
-          alt: "Lá thư gửi lại quá khứ",
+          pos: "pos-art-left-top",
+          w: "clamp(240px, 23vw, 330px)",
+          ratio: "3 / 4",
+          src: "images/concept/watering-paper-7.jpg",
+          alt: "Những chiếc lá nhẹ nhàng lìa cành trong gió",
           depth: 16,
           z: 1
         },
@@ -178,11 +178,11 @@ function initDauChanTimeline() {
         },
         {
           type: "image",
-          pos: "pos-bottom-left",
-          w: "22vw",
-          ratio: "1 / 1",
-          src: "images/about/soul_cat.jpg",
-          alt: "Góc hiên nhà thảnh thơi",
+          pos: "pos-art-left-bottom",
+          w: "clamp(135px, 12.5vw, 185px)",
+          ratio: "3 / 4",
+          src: "images/concept/watering-paper-6.jpg",
+          alt: "Nhành lá xanh tươi đón mùa mầm mới",
           depth: 12,
           z: 2
         }
@@ -195,11 +195,11 @@ function initDauChanTimeline() {
       tiles: [
         {
           type: "image",
-          pos: "pos-top-left",
-          w: "35vw",
-          ratio: "16 / 9",
-          src: "images/about/bc_footprints.jpg",
-          alt: "Dấu chân bình yên trên cát",
+          pos: "pos-art-left-top",
+          w: "clamp(240px, 23vw, 330px)",
+          ratio: "3 / 4",
+          src: "images/concept/watering-paper-8.jpg",
+          alt: "Tán cây sum suê và bộ rễ vững vàng hôm nay",
           depth: 18,
           z: 1
         },
@@ -217,11 +217,11 @@ function initDauChanTimeline() {
         },
         {
           type: "image",
-          pos: "pos-center-center",
-          w: "23vw",
-          ratio: "1 / 1",
-          src: "images/about/soul_259.jpg",
-          alt: "Góc bàn làm việc thanh bình",
+          pos: "pos-art-left-bottom",
+          w: "clamp(135px, 12.5vw, 185px)",
+          ratio: "3 / 4",
+          src: "images/concept/watering-paper-5.jpg",
+          alt: "Sắc xanh an nhiên của hiện tại",
           depth: 22,
           z: 2
         }
@@ -249,6 +249,125 @@ function initDauChanTimeline() {
     return node;
   };
 
+  // Collect all gallery artworks in timeline order for Exhibition Lightbox
+  const galleryItems = [];
+  timelineItems.forEach((step) => {
+    const textTile = step.tiles.find((t) => t.type === "text");
+    const chapterTag = textTile ? textTile.tag : `Dấu Chân • ${step.year}`;
+    step.tiles.forEach((tile) => {
+      if (tile.type === "image") {
+        tile._galleryIndex = galleryItems.length;
+        galleryItems.push({
+          src: tile.src,
+          alt: tile.alt || "",
+          chapterTag
+        });
+      }
+    });
+  });
+
+  // Create Exhibition Lightbox Controller
+  let lightboxEl = null;
+  let activeGalleryIdx = 0;
+
+  const createLightbox = () => {
+    if (lightboxEl) return lightboxEl;
+    const lb = el("div", "dc-lightbox");
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.setAttribute("aria-label", "Xem tranh triển lãm Dấu Chân Của Bạn");
+    lb.innerHTML = `
+      <div class="dc-lightbox__backdrop" data-lb-close></div>
+      <button type="button" class="dc-lightbox__close" data-lb-close aria-label="Đóng khung xem tranh">✕</button>
+      <div class="dc-lightbox__dialog">
+        <div class="dc-lightbox__stage">
+          <button type="button" class="dc-lightbox__nav dc-lightbox__nav--prev" data-lb-prev aria-label="Tranh trước">←</button>
+          <div class="dc-lightbox__frame">
+            <img class="dc-lightbox__img" src="" alt="">
+          </div>
+          <button type="button" class="dc-lightbox__nav dc-lightbox__nav--next" data-lb-next aria-label="Tranh tiếp theo">→</button>
+        </div>
+        <div class="dc-lightbox__info">
+          <div class="dc-lightbox__meta">
+            <span class="dc-lightbox__counter">01 / 10</span>
+            <span class="dc-lightbox__chapter"></span>
+          </div>
+          <p class="dc-lightbox__caption"></p>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(lb);
+
+    const imgEl = lb.querySelector(".dc-lightbox__img");
+    const counterEl = lb.querySelector(".dc-lightbox__counter");
+    const chapterEl = lb.querySelector(".dc-lightbox__chapter");
+    const captionEl = lb.querySelector(".dc-lightbox__caption");
+
+    const renderGalleryItem = (index, animate = true) => {
+      const total = galleryItems.length;
+      if (!total) return;
+      activeGalleryIdx = (index + total) % total;
+      const item = galleryItems[activeGalleryIdx];
+
+      const applyContent = () => {
+        imgEl.src = item.src;
+        imgEl.alt = item.alt;
+        counterEl.textContent = `${String(activeGalleryIdx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+        chapterEl.textContent = item.chapterTag;
+        captionEl.textContent = `“${item.alt}”`;
+        imgEl.classList.remove("is-switching");
+      };
+
+      if (animate) {
+        imgEl.classList.add("is-switching");
+        setTimeout(applyContent, 140);
+      } else {
+        applyContent();
+      }
+    };
+
+    const closeLightbox = () => {
+      lb.classList.remove("is-open");
+      document.body.style.overflow = "";
+      if (lenis && typeof lenis.start === "function") lenis.start();
+    };
+
+    lb.querySelectorAll("[data-lb-close]").forEach((btn) => {
+      btn.addEventListener("click", closeLightbox);
+    });
+    lb.querySelector("[data-lb-prev]").addEventListener("click", () => renderGalleryItem(activeGalleryIdx - 1, true));
+    lb.querySelector("[data-lb-next]").addEventListener("click", () => renderGalleryItem(activeGalleryIdx + 1, true));
+
+    // Keyboard navigation
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") renderGalleryItem(activeGalleryIdx - 1, true);
+      else if (e.key === "ArrowRight") renderGalleryItem(activeGalleryIdx + 1, true);
+    });
+
+    // Touch swipe on mobile
+    let touchStartX = 0;
+    lb.addEventListener("touchstart", (e) => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    lb.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (diff > 50) renderGalleryItem(activeGalleryIdx - 1, true);
+      else if (diff < -50) renderGalleryItem(activeGalleryIdx + 1, true);
+    }, { passive: true });
+
+    lb._openAt = (index) => {
+      renderGalleryItem(index, false);
+      lb.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+      if (lenis && typeof lenis.stop === "function") lenis.stop();
+    };
+
+    lightboxEl = lb;
+    return lb;
+  };
+
   // Build tile DOM element
   const buildTile = (tileData) => {
     const tileEl = el("div", `tile ${tileData.pos || ""}`);
@@ -257,13 +376,28 @@ function initDauChanTimeline() {
     if (tileData.z) tileEl.style.setProperty("--z", tileData.z);
 
     if (tileData.type === "image") {
-      const box = el("div", "tile__box");
+      const box = el("div", "tile__box is-gallery-item");
       if (tileData.ratio) box.style.setProperty("--ratio", tileData.ratio);
+      box.setAttribute("role", "button");
+      box.setAttribute("tabindex", "0");
+      box.setAttribute("aria-label", `Xem tranh phóng to: ${tileData.alt || "Minh họa"}`);
 
       const img = el("img", "tile__media");
       img.src = tileData.src;
       img.alt = tileData.alt || "";
       img.loading = "lazy";
+
+      const openGallery = () => {
+        const lb = createLightbox();
+        lb._openAt(tileData._galleryIndex || 0);
+      };
+      box.addEventListener("click", openGallery);
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openGallery();
+        }
+      });
 
       box.appendChild(img);
       tileEl.appendChild(box);

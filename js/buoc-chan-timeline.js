@@ -141,7 +141,7 @@ function initBuocChanTimeline() {
           pos: "pos-top-right",
           w: "20vw",
           ratio: "1 / 1",
-          src: "images/about/soul_tree.png",
+          src: "images/about/code-girl.jpg",
           alt: "Sự kiên nhẫn của Khương Thái Công",
           depth: 10,
           z: 1
@@ -223,7 +223,7 @@ function initBuocChanTimeline() {
           pos: "pos-top-right-5",
           w: "22vw",
           ratio: "1 / 1",
-          src: "images/about/soul_tree.png",
+          src: "images/about/code-girl.jpg",
           alt: "Tán cây chở che và sự nuôi dưỡng của thiên nhiên",
           depth: 12,
           z: 2

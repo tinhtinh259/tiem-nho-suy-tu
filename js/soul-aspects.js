@@ -247,7 +247,7 @@ const soulAspectsData = {
       "Hình mẫu mà tớ luôn ngưỡng mộ là <strong>Khương Thái Công</strong>, tớ thích sự tử tế, điềm tĩnh và kiên nhẫn của ông. Tớ không mong mình phải làm điều gì quá cao xa, chỉ mong trước mỗi chuyện xảy đến trong cuộc sống, tớ có đủ sự bình tĩnh để nhìn nhận, xử lý và nhẹ nhàng vượt qua."
     ],
     quote: "“Mong rằng trước mọi điều xảy đến, tớ luôn giữ được sự bình tĩnh để đón nhận, xử lý và vượt qua.”",
-    image: "images/about/soul_tree.png"
+    image: "images/about/code-girl.jpg"
   },
   writing: {
     tag: "VIẾT & CODE • THÓI QUEN CỦA TỚ",

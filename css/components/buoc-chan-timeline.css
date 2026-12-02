@@ -336,6 +336,27 @@ body.timeline-active {
   transform: translateX(-50%);
 }
 
+/* Staggered Portrait Artwork Positions (Hero + Accent Contrast, Zero Overlap) */
+.pos-art-left-top {
+  top: 4%;
+  left: 2%;
+}
+
+.pos-art-left-bottom {
+  bottom: 6%;
+  left: 27%;
+}
+
+.pos-art-right-top {
+  top: 4%;
+  right: 27%;
+}
+
+.pos-art-right-bottom {
+  bottom: 6%;
+  right: 2%;
+}
+
 /* Giant Background Years / Milestone Layer */
 .years-layer {
   position: absolute;
@@ -504,5 +525,267 @@ body.timeline-active {
   .char {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   EXHIBITION GALLERY LIGHTBOX (DẤU CHÂN CỦA BẠN)
+   ========================================================================== */
+.tile__box.is-gallery-item {
+  cursor: zoom-in;
+}
+
+.tile__box.is-gallery-item::after {
+  content: '✦ Xem tranh';
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(28, 22, 18, 0.72);
+  color: #f7efe3;
+  border: 1px solid rgba(212, 168, 106, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.tile__box.is-gallery-item:hover::after,
+.tile__box.is-gallery-item:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dc-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.32s ease, visibility 0.32s ease;
+}
+
+.dc-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.dc-lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 14, 11, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dc-lightbox__dialog {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 760px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  transform: scale(0.95) translateY(10px);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dc-lightbox.is-open .dc-lightbox__dialog {
+  transform: scale(1) translateY(0);
+}
+
+.dc-lightbox__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.dc-lightbox__frame {
+  position: relative;
+  padding: 10px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(244, 232, 212, 0.14), rgba(198, 156, 94, 0.08));
+  border: 1px solid rgba(212, 168, 106, 0.35);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  max-width: min(86vw, 520px);
+  max-height: 72vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dc-lightbox__img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(72vh - 20px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  transition: opacity 0.22s ease;
+}
+
+.dc-lightbox__img.is-switching {
+  opacity: 0.2;
+}
+
+.dc-lightbox__info {
+  text-align: center;
+  max-width: 560px;
+  padding: 0 12px;
+}
+
+.dc-lightbox__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #e6c48a;
+}
+
+.dc-lightbox__counter {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(212, 168, 106, 0.16);
+  border: 1px solid rgba(212, 168, 106, 0.35);
+  color: #f6e7cb;
+  font-variant-numeric: tabular-nums;
+}
+
+.dc-lightbox__caption {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #f5ede2;
+  font-style: italic;
+}
+
+.dc-lightbox__close {
+  position: fixed;
+  top: 20px;
+  right: 22px;
+  z-index: 5;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 168, 106, 0.4);
+  background: rgba(28, 22, 18, 0.82);
+  color: #f7efe3;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.dc-lightbox__close:hover {
+  background: #c69c5e;
+  color: #1c1612;
+  transform: rotate(90deg);
+}
+
+.dc-lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 168, 106, 0.42);
+  background: rgba(28, 22, 18, 0.78);
+  color: #f7efe3;
+  font-size: 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  z-index: 4;
+}
+
+.dc-lightbox__nav:hover {
+  background: #c69c5e;
+  color: #1c1612;
+  border-color: #c69c5e;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.dc-lightbox__nav--prev {
+  left: 0;
+}
+
+.dc-lightbox__nav--next {
+  right: 0;
+}
+
+@media (max-width: 768px) {
+  .tile__box.is-gallery-item::after {
+    opacity: 0.9;
+    transform: none;
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+
+  .dc-lightbox {
+    padding: 18px 12px;
+  }
+
+  .dc-lightbox__frame {
+    max-width: 88vw;
+    max-height: 66vh;
+    padding: 6px;
+    border-radius: 14px;
+  }
+
+  .dc-lightbox__img {
+    max-height: calc(66vh - 12px);
+  }
+
+  .dc-lightbox__nav {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+
+  .dc-lightbox__nav--prev {
+    left: -4px;
+  }
+
+  .dc-lightbox__nav--next {
+    right: -4px;
+  }
+
+  .dc-lightbox__caption {
+    font-size: 13.5px;
+  }
+
+  .dc-lightbox__close {
+    top: 14px;
+    right: 14px;
+    width: 38px;
+    height: 38px;
   }
 }
