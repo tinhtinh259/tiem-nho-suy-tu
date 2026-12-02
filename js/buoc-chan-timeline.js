@@ -53,7 +53,7 @@ function initBuocChanTimeline() {
           pos: "pos-bottom-right-10",
           w: "32vw",
           ratio: "16 / 9",
-          src: "images/about/cat-pic-bang.jpg",
+          src: "images/about/y-tuong-02.jpg",
           alt: "Bàn làm việc và con số 259",
           depth: 22,
           z: 2
@@ -63,8 +63,8 @@ function initBuocChanTimeline() {
           pos: "pos-top-right-5",
           w: "20vw",
           ratio: "1 / 1",
-          src: "images/about/cat-pic.jpg",
-          alt: "Chú mèo cam cuộn tròn bên hiên",
+          src: "images/about/y-tuong-01.jpg",
+          alt: "Khởi đầu gieo những hạt mầm ý tưởng đầu tiên",
           depth: 10,
           z: 1
         }
@@ -213,8 +213,8 @@ function initBuocChanTimeline() {
           pos: "pos-bottom-right-10",
           w: "34vw",
           ratio: "16 / 9",
-          src: "images/about/soul_reading.jpg",
-          alt: "Khoảnh khắc lắng lòng và tình thương",
+          src: "images/about/bicycle-parking-street.jpg",
+          alt: "Góc phố bình yên và sự che chở thầm lặng của vạn vật",
           depth: 18,
           z: 1
         },
@@ -223,8 +223,8 @@ function initBuocChanTimeline() {
           pos: "pos-top-right-5",
           w: "22vw",
           ratio: "1 / 1",
-          src: "images/about/code-girl.jpg",
-          alt: "Tán cây chở che và sự nuôi dưỡng của thiên nhiên",
+          src: "images/about/man-crossing-street.jpg",
+          alt: "Từng vạch kẻ đường lặng lẽ bảo vệ bước chân qua phố",
           depth: 12,
           z: 2
         }
@@ -240,7 +240,7 @@ function initBuocChanTimeline() {
           pos: "pos-top-left",
           w: "35vw",
           ratio: "16 / 9",
-          src: "images/about/bc_footprints.jpg",
+          src: "images/about/cat-pic-bang.jpg",
           alt: "Những dấu chân bình yên trên lối nhỏ",
           depth: 18,
           z: 1
@@ -262,8 +262,8 @@ function initBuocChanTimeline() {
           pos: "pos-center-center",
           w: "23vw",
           ratio: "1 / 1",
-          src: "images/about/soul_cat.jpg",
-          alt: "Một góc tĩnh lặng bên hiên nhà",
+          src: "images/about/cat-pic.jpg",
+          alt: "Chú mèo cam cuộn tròn bên hiên nhà",
           depth: 22,
           z: 2
         }
