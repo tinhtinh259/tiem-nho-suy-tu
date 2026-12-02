@@ -708,60 +708,70 @@ function initYearSwapAndTheme() {
     });
   });
 
-  // Year swap between stages
-  panelEls.forEach((panelEl, i) => {
-    if (i === 0) return;
+  // Year & Theme swap per panel (clean state machine, prevents overlap on fast scroll)
+  let currentIndex = 0;
 
-    const prevYearEl = yearEls[i - 1];
-    const nextYearEl = yearEls[i];
-    if (!prevYearEl || !nextYearEl) return;
+  const transitionYears = (fromIdx, toIdx) => {
+    if (fromIdx === toIdx) return;
 
-    const prevChars = prevYearEl.querySelectorAll(".char");
-    const nextChars = nextYearEl.querySelectorAll(".char");
+    const toYear = yearEls[toIdx];
+    if (!toYear) return;
 
-    gsap
-      .timeline({
-        scrollTrigger: {
-          trigger: panelEl,
-          start: "top 80%",
-          end: "top 25%",
-          scrub: 1.2
-        }
-      })
-      .to(
-        prevChars,
-        {
-          yPercent: -100,
+    const goingDown = toIdx > fromIdx;
+
+    yearEls.forEach((yearEl, idx) => {
+      if (idx === toIdx) return;
+      const chars = yearEl.querySelectorAll(".char");
+      gsap.killTweensOf(chars);
+      if (idx === fromIdx) {
+        gsap.to(chars, {
+          yPercent: goingDown ? -100 : 100,
           opacity: 0,
-          duration: 3,
-          stagger: 0.2,
-          ease: "power3.inOut"
-        },
-        0
-      )
-      .to(
-        nextChars,
-        {
-          yPercent: 0,
-          opacity: 1,
-          duration: 3,
-          stagger: 0.2,
-          ease: "power3.inOut"
-        },
-        0
-      );
-  });
+          duration: 0.55,
+          stagger: 0.03,
+          ease: "power2.inOut"
+        });
+      } else {
+        gsap.set(chars, {
+          yPercent: idx < toIdx ? -100 : 100,
+          opacity: 0
+        });
+      }
+    });
 
-  // Theme switch per panel
-  panelEls.forEach((panelEl) => {
+    const toChars = toYear.querySelectorAll(".char");
+    gsap.killTweensOf(toChars);
+    gsap.fromTo(
+      toChars,
+      {
+        yPercent: goingDown ? 100 : -100,
+        opacity: 0
+      },
+      {
+        yPercent: 0,
+        opacity: 1,
+        duration: 0.65,
+        stagger: 0.04,
+        ease: "power2.out"
+      }
+    );
+  };
+
+  panelEls.forEach((panelEl, i) => {
     ScrollTrigger.create({
       trigger: panelEl,
-      start: "top center",
-      end: "bottom center",
-      onEnter: () => setCssVars(getPanelTheme(panelEl), { animate: true }),
-      onEnterBack: () => setCssVars(getPanelTheme(panelEl), { animate: true }),
-      onLeave: () => setCssVars(getPanelTheme(panelEl), { animate: true }),
-      onLeaveBack: () => setCssVars(getPanelTheme(panelEl), { animate: true })
+      start: "top 55%",
+      end: "bottom 55%",
+      onEnter: () => {
+        transitionYears(currentIndex, i);
+        currentIndex = i;
+        setCssVars(getPanelTheme(panelEl), { animate: true });
+      },
+      onEnterBack: () => {
+        transitionYears(currentIndex, i);
+        currentIndex = i;
+        setCssVars(getPanelTheme(panelEl), { animate: true });
+      }
     });
   });
 

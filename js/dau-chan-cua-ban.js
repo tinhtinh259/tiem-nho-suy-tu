@@ -710,24 +710,35 @@ function initYearSwapAndTheme() {
   const transitionYears = (fromIdx, toIdx) => {
     if (fromIdx === toIdx) return;
 
-    const fromYear = yearEls[fromIdx];
     const toYear = yearEls[toIdx];
-    if (!fromYear || !toYear) return;
+    if (!toYear) return;
 
     const goingDown = toIdx > fromIdx;
-    const fromChars = fromYear.querySelectorAll(".char");
-    const toChars = toYear.querySelectorAll(".char");
 
-    // Exit
-    gsap.to(fromChars, {
-      yPercent: goingDown ? -100 : 100,
-      opacity: 0,
-      duration: 0.6,
-      stagger: 0.04,
-      ease: "power2.inOut"
+    // Cleanly hide all other years (prevents stuck/overlapping text on fast scroll)
+    yearEls.forEach((yearEl, idx) => {
+      if (idx === toIdx) return;
+      const chars = yearEl.querySelectorAll(".char");
+      gsap.killTweensOf(chars);
+      if (idx === fromIdx) {
+        gsap.to(chars, {
+          yPercent: goingDown ? -100 : 100,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.03,
+          ease: "power2.inOut"
+        });
+      } else {
+        gsap.set(chars, {
+          yPercent: idx < toIdx ? -100 : 100,
+          opacity: 0
+        });
+      }
     });
 
-    // Enter
+    // Enter target year
+    const toChars = toYear.querySelectorAll(".char");
+    gsap.killTweensOf(toChars);
     gsap.fromTo(
       toChars,
       {
@@ -761,6 +772,8 @@ function initYearSwapAndTheme() {
       }
     });
   });
+
+  requestAnimationFrame(() => ScrollTrigger.refresh());
 }
 
 // 7. Interactive Form Logic
