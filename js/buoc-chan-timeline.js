@@ -80,8 +80,8 @@ function initBuocChanTimeline() {
           pos: "pos-top-left",
           w: "34vw",
           ratio: "16 / 9",
-          src: "images/about/y-tuong-01.jpg",
-          alt: "Phác họa ý tưởng và bản vẽ",
+          src: "images/about/phac-hoa-2.jpg",
+          alt: "Cầm bút phác họa giữa những mảnh giấy nháp ý tưởng",
           depth: 14,
           z: 1
         },
@@ -102,8 +102,8 @@ function initBuocChanTimeline() {
           pos: "pos-bottom-left-10",
           w: "22vw",
           ratio: "1 / 1",
-          src: "images/about/y-tuong-02.jpg",
-          alt: "Góc tô màu và đọc sách khi bối rối",
+          src: "images/about/phac-hoa-1.jpg",
+          alt: "Bút chì, giấy note và những bản nháp vò tròn",
           depth: 20,
           z: 2
         }
@@ -131,8 +131,8 @@ function initBuocChanTimeline() {
           pos: "pos-bottom-right",
           w: "35vw",
           ratio: "16 / 9",
-          src: "images/about/soul_writing.jpg",
-          alt: "Những dòng code trong đêm",
+          src: "images/about/phac-hoa-3.jpg",
+          alt: "Đặt ngón tay lên bàn phím và bắt đầu gõ những dòng code đầu tiên",
           depth: 20,
           z: 2
         },
@@ -141,8 +141,8 @@ function initBuocChanTimeline() {
           pos: "pos-top-right",
           w: "20vw",
           ratio: "1 / 1",
-          src: "images/about/code-girl.jpg",
-          alt: "Sự kiên nhẫn của Khương Thái Công",
+          src: "images/about/phac-hoa-4.jpg",
+          alt: "Góc laptop, ly cà phê và tinh thần bắt tay vào làm",
           depth: 10,
           z: 1
         }
