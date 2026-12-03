@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /z-temp/
+Disallow: /scratch/
+Disallow: /hoa-than/template-starter.html
+
+Sitemap: https://tiemnhosuytu.com/sitemap.xml

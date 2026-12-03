@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Điều Nhỏ Bé - Nhặt Một Điều Nhỏ Cho Mình & Tiệm Nhỏ Băn Khoăn</title>
+	<link rel="canonical" href="https://tiemnhosuytu.com/dieu-nho-be.html">
   <!-- favicon -->
   <link rel="icon" type="image/png" href="images/logo.png">
 	<!-- SEO & Open Graph Meta Tags (Preview khi chia sẻ Facebook, Zalo, Twitter) -->
@@ -87,7 +88,7 @@
         <!-- Special Hug Quote Banner (Matching Mockup with Violet Flower Illustration) -->
         <div class="cara-hug-quote-card">
           <img src="images/tree/plant-3.png" alt="Hoa Tím Vỗ Về" class="cara-hug-flower-img"
-            onerror="this.src='images/icon/collection-a/icon-1.png'">
+            onerror="this.src='images/icon/collection-a/icon-1.png'" decoding="async">
           <div class="cara-hug-quote-body">
             <span class="cara-hug-badge">LỜI VỖ VỀ TỪ TÌNH</span>
             <blockquote class="cara-hug-quote-text">
@@ -101,7 +102,7 @@
         <div class="soul-garden-section" id="khuVuonManhGhep" style="margin: 0;">
 
           <!-- Botanical Leaf Foliage Accents -->
-          <img src="images/botanical-left.png" alt="Foliage" class="garden-botanical-left">
+          <img src="images/botanical-left.png" alt="Foliage" class="garden-botanical-left" decoding="async">
 
           <div class="soul-garden-header">
             <span class="soul-garden-badge">🌱 KHU VƯỜN MẢNH GHÉP TÂM HỒN</span>
@@ -118,7 +119,7 @@
 
           <!-- TABS FILTER -->
           <div class="garden-tabs" id="gardenTabs">
-            <img src="images/botanical-left.png" alt="Foliage" class="garden-botanical-right">
+            <img src="images/botanical-left.png" alt="Foliage" class="garden-botanical-right" decoding="async" loading="lazy">
             <button class="garden-tab-btn active" data-col="all">🌸 Tất Cả (121)</button>
             <button class="garden-tab-btn" data-col="a">🌱 Bộ A: Hoa Lá Bốn Mùa (17)</button>
             <button class="garden-tab-btn" data-col="b">🪴 Bộ B: Góc Vườn Nhỏ (9)</button>
@@ -160,7 +161,7 @@
           title="Mầm cây tiếp theo (Mũi tên Phải)">❯</button>
 
         <div class="soul-modal-icon-wrap">
-          <img src="" id="modalIconImg" alt="Mảnh Ghép Icon">
+          <img src="" id="modalIconImg" alt="Mảnh Ghép Icon" decoding="async" loading="lazy">
         </div>
         <span class="soul-modal-tag" id="modalTag">🌸 Mảnh Ghép Tâm Hồn</span>
         <blockquote class="soul-modal-quote" id="modalQuote">
@@ -396,7 +397,7 @@
         <div class="dnb-random-bar">
           <div class="dnb-random-info">
             <img src="images/icon/discover-star.svg" alt=""
-              style="width:14px;height:14px;vertical-align:middle;margin-right:6px;">
+              style="width:14px;height:14px;vertical-align:middle;margin-right:6px;" decoding="async" loading="lazy">
             <span>Mỗi mẫu nhỏ là một điều ngẫu nhiên dành cho bạn. Bạn có thể nhặt bao nhiêu lần cũng được.</span>
           </div>
           <button class="dnb-random-btn" id="dnbRandomBtn" onclick="pickRandomCard()">
@@ -410,8 +411,8 @@
 
         <!-- Bottom Stats Bar -->
         <div class="dnb-stats-card">
-          <img src="images/tree/plant-10.png" alt="Plant Top Left" class="dnb-stats-plant-left">
-          <img src="images/tree/plant-9.png" alt="Plant Decorative" class="dnb-stats-plant-img">
+          <img src="images/tree/plant-10.png" alt="Plant Top Left" class="dnb-stats-plant-left" decoding="async" loading="lazy">
+          <img src="images/tree/plant-9.png" alt="Plant Decorative" class="dnb-stats-plant-img" decoding="async" loading="lazy">
           <h3 class="dnb-stats-title">Những điều bạn đã nhặt</h3>
           <div class="dnb-stats-grid">
             <div class="dnb-stat-item">
@@ -703,7 +704,7 @@
         const itemEl = document.createElement("div");
         itemEl.className = `garden-icon-item ${isPicked ? 'picked' : ''}`;
         itemEl.title = "Nhấp để thu hoạch mầm cây này";
-        itemEl.innerHTML = `<img src="${item.src}" alt="Icon ${item.id}" onerror="this.src='images/logo.png'">`;
+        itemEl.innerHTML = `<img src="${item.src}" alt="Icon ${item.id}" onerror="this.src='images/logo.png'" decoding="async" loading="lazy">`;
 
         itemEl.onclick = () => openSoulModalForIcon(item, itemEl);
         gardenGrid.appendChild(itemEl);
