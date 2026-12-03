@@ -1,6 +1,6 @@
 ===================================================================
 THƯ MỤC HÌNH ẢNH CHIA SẺ MẠNG XÃ HỘI (SOCIAL / OPEN GRAPH IMAGES)
-Website: Tiệm Nhỏ Suy Tư (https://tiem-nho-suy-tu.vercel.app)
+Website: Tiệm Nhỏ Suy Tư (https://tiemnhosuytu.com/)
 ===================================================================
 
 Thư mục này chứa ảnh đại diện (thumbnail / preview image) hiển thị khi
