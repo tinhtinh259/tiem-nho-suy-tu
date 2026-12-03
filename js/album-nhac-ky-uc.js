@@ -3243,6 +3243,171 @@ function initTonearmInteractions() {
   tonearm.addEventListener('pointerdown', onPointerDown);
 }
 
+// ==========================================================================
+// DYNAMIC MARKDOWN BOOK LOADER (data/books/*.md — CHUẨN SẴN CHO PAGES CMS)
+// ==========================================================================
+function formatBookInlineMd(text) {
+  return text
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>');
+}
+
+function parseMarkdownBook(rawText, fallbackId) {
+  const text = (rawText || '').replace(/\r\n/g, '\n').trim();
+  const meta = {};
+  let bodyText = text;
+
+  const fmMatch = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (fmMatch) {
+    fmMatch[1].split('\n').forEach(line => {
+      const idx = line.indexOf(':');
+      if (idx === -1) return;
+      const key = line.slice(0, idx).trim();
+      let val = line.slice(idx + 1).trim();
+      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+        val = val.slice(1, -1);
+      } else if (val === 'true') {
+        val = true;
+      } else if (val === 'false') {
+        val = false;
+      } else if (/^\d+(\.\d+)?$/.test(val)) {
+        val = Number(val);
+      }
+      if (key) meta[key] = val;
+    });
+    bodyText = fmMatch[2].trim();
+  }
+
+  // Tách nội dung thành từng mục theo tiêu đề ## Chương
+  const sections = [];
+  let current = null;
+
+  const pushCurrent = () => {
+    if (current && (current.heading || current.blocks.length > 0)) {
+      sections.push(current);
+    }
+  };
+
+  bodyText.split('\n').forEach(rawLine => {
+    const line = rawLine.trim();
+    if (!line) return;
+
+    if (line.startsWith('## ')) {
+      pushCurrent();
+      current = { chapter: line.slice(3).trim(), heading: '', blocks: [] };
+    } else if (line.startsWith('### ')) {
+      if (!current) current = { chapter: '', heading: '', blocks: [] };
+      current.heading = line.slice(4).trim();
+    } else {
+      if (!current) current = { chapter: '', heading: '', blocks: [] };
+      current.blocks.push(line);
+    }
+  });
+  pushCurrent();
+
+  // Chuyển từng mục sang HTML khớp hoàn toàn style trang sách 3D
+  const renderedSections = sections.map(sec => {
+    let usedDropCap = false;
+    const htmlParts = sec.blocks.map(block => {
+      // Ảnh minh họa: ![alt](src)
+      const imgMatch = block.match(/^!\[(.*?)\]\((.*?)\)$/);
+      if (imgMatch) {
+        return `<div style="margin: 14px 0; border: 3px solid #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 16px rgba(0,0,0,0.22);"><img src="${imgMatch[2]}" alt="${imgMatch[1]}" style="width: 100%; height: 150px; object-fit: cover; display: block;"></div>`;
+      }
+      // Khung điểm nhấn viền nét đứt: >> ...
+      if (block.startsWith('>> ')) {
+        return `<div style="background: rgba(216, 190, 134, 0.16); border: 1px dashed #b88a44; border-radius: 8px; padding: 11px 14px; margin: 12px 0; font-family: 'Cormorant Garamond', serif; font-size: 13.5px; line-height: 1.65; color: #4a3319;">${formatBookInlineMd(block.slice(3).trim())}</div>`;
+      }
+      // Khung trích dẫn viền kẻ trái: > ...
+      if (block.startsWith('> ')) {
+        return `<div style="background: rgba(120, 83, 56, 0.08); border-left: 3px solid #8a5e3c; border-radius: 0 8px 8px 0; padding: 11px 14px; margin: 12px 0; font-style: italic; color: #4d331f;">${formatBookInlineMd(block.slice(2).trim())}</div>`;
+      }
+      // Chữ ký tác giả cuối sách: — Tên —
+      if (block.startsWith('—') && block.endsWith('—')) {
+        return `<p style="font-size: 12.5px; color: #785338; font-style: italic; text-align: right; margin-top: 12px; font-weight: 600;">${formatBookInlineMd(block)}</p>`;
+      }
+      // Đoạn văn bình thường (đoạn đầu tiên có drop cap)
+      const cls = !usedDropCap ? ' class="page-drop-cap"' : '';
+      usedDropCap = true;
+      return `<p${cls}>${formatBookInlineMd(block)}</p>`;
+    });
+
+    return {
+      chapter: sec.chapter,
+      heading: sec.heading,
+      body: htmlParts.join('\n')
+    };
+  });
+
+  // Gom từng cặp 2 mục thành { left, right } tương thích 100% với autoPaginateStory
+  const pages = [];
+  for (let i = 0; i < renderedSections.length; i += 2) {
+    pages.push({
+      left: renderedSections[i],
+      right: renderedSections[i + 1] || null
+    });
+  }
+
+  return {
+    id: meta.id || fallbackId || ('md-book-' + Date.now()),
+    isStandalone: meta.isStandalone !== undefined ? Boolean(meta.isStandalone) : true,
+    title: meta.title || 'Cuốn Sổ Ký Ức',
+    author: meta.author || 'Tiệm Nhỏ Suy Tư',
+    songTitle: meta.songTitle || '',
+    songArtist: meta.songArtist || '',
+    tagId: meta.tagId || '',
+    tagAlias: meta.tagAlias || '',
+    duration: meta.duration || '03:30',
+    audioSrc: meta.audioSrc || '',
+    melodyType: meta.melodyType || '',
+    color: meta.color || '#785338',
+    spineColor: meta.spineColor || '#563821',
+    band: meta.band || '#d8be86',
+    label: meta.label || '#faecd2',
+    ornament: meta.ornament || '✦',
+    imprintText: meta.imprintText ? String(meta.imprintText) : '2026',
+    width: Number(meta.width) || 30,
+    height: Number(meta.height) || 202,
+    pages
+  };
+}
+
+async function loadExternalMarkdownBooks() {
+  // Bỏ qua fetch khi mở trực tiếp file:// để tránh lỗi CORS trình duyệt
+  if (window.location.protocol === 'file:') return;
+  try {
+    const res = await fetch('data/books/index.json', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const files = await res.json();
+    if (!Array.isArray(files) || files.length === 0) return;
+
+    let changed = false;
+    for (const fileName of files) {
+      if (!fileName || typeof fileName !== 'string') continue;
+      try {
+        const mdRes = await fetch(`data/books/${fileName}`, { cache: 'no-cache' });
+        if (!mdRes.ok) continue;
+        const rawMd = await mdRes.text();
+        const fallbackId = fileName.replace(/\.md$/i, '');
+        const parsedBook = parseMarkdownBook(rawMd, fallbackId);
+        if (!parsedBook.pages || parsedBook.pages.length === 0) continue;
+
+        const existingIdx = MASTER_BOOKS.findIndex(b => b.id === parsedBook.id);
+        if (existingIdx !== -1) {
+          MASTER_BOOKS[existingIdx] = parsedBook;
+        } else {
+          MASTER_BOOKS.push(parsedBook);
+        }
+        changed = true;
+      } catch (innerErr) { }
+    }
+
+    if (changed && bookshelf) {
+      buildShelf(bookshelf);
+    }
+  } catch (err) { }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initDOMElements();
   initEventListeners();
@@ -3250,6 +3415,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAmbientCanvas();
   initVisualizerCanvas();
   buildShelf(bookshelf);
+  loadExternalMarkdownBooks();
   renderTracklist(ALBUM_TRACKS);
   setupFilterListeners();
   setupManuscriptViewStream();
