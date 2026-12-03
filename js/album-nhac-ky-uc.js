@@ -187,27 +187,105 @@ const MASTER_BOOKS = [
   {
     id: "single-2",
     isStandalone: true,
-    title: "Mẩu Thơ Gió Mùa",
-    author: "Góc Nhỏ Ký Ức",
-    tagAlias: "Những dòng thơ viết vội bên ô cửa sổ",
+    title: "Thương Mình Trước Đã",
+    author: "TN",
+    songTitle: "Flowers",
+    songArtist: "Miley Cyrus",
+    tagId: "@TN_ThuongMinh",
+    tagAlias: "Giữa hai lần thương là ba năm học cách đứng vững",
+    duration: "03:20",
+    audioSrc: "audio/miley-cyrus-flowers.mp3",
+    melodyType: "flowers",
     color: "#785338", spineColor: "#563821", band: "#d8be86", label: "#faecd2",
-    ornament: "🍂", width: 22, height: 196,
+    ornament: "🌷", imprintText: "2026", width: 30, height: 202,
     pages: [
       {
         left: {
-          chapter: "THƠ NHÁP • TIẾNG GIÓ",
-          heading: "Gửi Một Ngày Chớm Đông",
-          body: `<p class="page-drop-cap">Gió mùa về qua khe cửa nhỏ, mang theo chút lạnh ngọt ngào của mùa đông đầu tiên. Chiếc áo len cũ treo góc phòng bỗng thấy ấm áp lạ kỳ.</p>
-          <div style="margin: 15px 0; border: 3px solid #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
-            <img src="images/album/draft-4.jpg" style="width: 100%; height: 130px; object-fit: cover; filter: sepia(0.25);">
-          </div>
-          <p style="font-style: italic; color: #5c3e21; text-align: center; margin-top: 8px;">"Có những nỗi nhớ chẳng gọi thành tên,<br>Chỉ biết gửi gió... bay về phía người."</p>`
+          chapter: "LỜI MỞ ĐẦU",
+          heading: "Thương Mình Trước Đã",
+          body: `<p class="page-drop-cap">Có những buổi chiều, tôi ngồi một mình và chợt nhớ lại những người từng đi qua đời mình. Tôi đã yêu hai lần. Một người khiến tôi khóc rất nhiều, và một người khiến tôi nhận ra mình đã không còn khóc nữa.</p>
+          <p>Giữa hai lần thương ấy là gần ba năm. Ba năm không dài, nhưng cũng đủ để một cô gái mới ra trường chậm rãi học cách đứng vững trên đôi chân của mình. Và đủ để tôi hiểu rằng, đôi khi đổ vỡ không lấy đi của mình điều gì cả, mà lặng lẽ trả mình về lại với chính mình.</p>
+          <div style="background: rgba(120, 83, 56, 0.08); border-left: 3px solid #8a5e3c; border-radius: 0 8px 8px 0; padding: 12px 14px; margin-top: 14px; font-style: italic; color: #4d331f;">
+            Tôi viết những dòng này như một cách nhìn lại quãng đường đã đi. Nếu bạn đang ở đâu đó, đang buồn vì một người chưa biết trân trọng mình, thì mong câu chuyện nhỏ này như một lời thủ thỉ dịu dàng: rồi mọi chuyện sẽ ổn thôi.
+          </div>`
         },
         right: {
-          chapter: "THƠ NHÁP • DÒNG CUỐI",
-          heading: "Thoáng Hương Chiều Cũ",
-          body: `<p>Mỗi trang thơ mỏng này như một mẩu giấy gấp nhỏ, không mong ai đọc được trọn vẹn, chỉ mong ai đó khi tình cờ lật qua sẽ thấy lòng mình dịu lại.</p>
-          <div style="background: rgba(184, 138, 68, 0.12); border-left: 3px solid #b88a44; padding: 12px; margin-top: 15px; font-style: italic; color: #5c3f19;">"Nếu hôm nay lòng bạn thấy mỏi mệt, hãy để tiếng gió ngoài hiên thì thầm khúc ca bình yên..."</div>`
+          chapter: "CHƯƠNG 1 • MÙA ĐÔNG NĂM ẤY",
+          heading: "Tháng 12 Năm 2023",
+          body: `<p class="page-drop-cap">Tháng 12 năm 2023, trời đã bắt đầu se lạnh. Tôi vừa rời giảng đường, bỡ ngỡ bước vào công ty của anh với tư cách một thực tập sinh. Anh là chủ một công ty công nghệ và giải trí, còn tôi khi ấy chỉ là một cô gái chưa biết mình muốn gì, và cũng chưa dám tin mình xứng đáng với điều gì.</p>
+          <p>Chúng tôi đến với nhau nhanh như một cơn gió, rồi cũng rời xa nhau nhanh như vậy. Mối tình ấy chỉ vỏn vẹn chưa đầy hai tháng, vậy mà nước mắt tôi rơi cho nó nhiều hơn tôi từng nghĩ.</p>
+          <p>Ngày ấy, tôi hay tự hỏi: tại sao anh lại thích mình? Một người đàn ông thành đạt như anh có thể chọn biết bao người khác. Giờ nghĩ lại, khoảng cách giữa chúng tôi có lẽ không nằm ở địa vị hay tuổi tác. Nó nằm ở một khoảng trống nho nhỏ trong lòng tôi, nơi sự tự ti cứ âm thầm lớn lên mỗi ngày.</p>
+          <p>Chúng tôi nhìn cuộc sống theo những cách rất khác nhau. Từ những khác biệt nhỏ, mâu thuẫn dần hiện ra, rồi đến những ngày im lặng kéo dài. Ai cũng chờ người kia lên tiếng trước, và rồi chẳng ai lên tiếng cả. Cái tôi của hai đứa, đến một lúc nào đó, đã lớn hơn cái tình.</p>
+          <p>Bây giờ nhìn lại, tôi không trách anh nữa. Tôi hiểu rằng những nghi ngờ ngày ấy của mình đã khiến anh mệt mỏi. Khi ta chưa tin mình đáng được yêu, đôi khi ta vô tình đẩy người thương mình ra xa lúc nào không hay.</p>
+          <div style="background: rgba(216, 190, 134, 0.16); border: 1px dashed #b88a44; border-radius: 8px; padding: 10px 14px; margin-top: 10px; font-family: 'Cormorant Garamond', serif; font-size: 13.5px; line-height: 1.65; color: #4a3319;">
+            <em>Có lẽ đó là điều đầu tiên tôi học được: khoảng trống bên trong mình, chỉ có mình mới lấp đầy được.</em>
+          </div>`
+        }
+      },
+      {
+        left: {
+          chapter: "CHƯƠNG 2 • TRÁI TIM ĐÓNG BĂNG",
+          heading: "Bức Tường & Người Đến Sau",
+          body: `<p class="page-drop-cap">Sau mối tình đầu, tôi cứ ngỡ trái tim mình đã khẽ khàng khép lại. Tôi dựng quanh mình một bức tường, không cao lắm, nhưng đủ để tự nhủ rằng sẽ chẳng để ai bước vào nữa.</p>
+          <p>Rồi tháng 10 năm 2026 đến. Ngày đầu tiên nhận việc ở công ty mới, tôi gặp em. Thú thật là lúc ấy tôi chẳng để ý gì nhiều. Tôi vốn nghĩ mình sẽ thương một người trưởng thành, hơn mình dăm ba tuổi. Còn em, em lại nhỏ hơn tôi những ba tuổi.</p>
+          <p>Em bắt đầu thả thính, bằng những câu nói đùa, những ánh nhìn, những quan tâm nho nhỏ. Tôi vẫn bình thản như không. Có lẽ vì tôi đã quen với những lời ngọt ngào đến rồi đi, và hiểu rằng thính thì nhiều, nhưng chân thành thì đâu dễ gặp.</p>`
+        },
+        right: {
+          chapter: "CHƯƠNG 3 • LẴNG HOA NGÀY 20/10",
+          heading: "Khi Lớp Băng Khẽ Tan",
+          body: `<p class="page-drop-cap">Bức tường ấy đã lặng lẽ sụp xuống vào một ngày rất đỗi bình thường.</p>
+          <p>Hôm đó là ngày 20/10. Công ty chuẩn bị hoa và quà cho các bạn nữ, và sếp bảo các bạn nam xếp hàng, lần lượt trao hoa cho từng người. Tôi ngại nên cứ nép mình đứng sau, để rồi thành người cuối cùng bước lên.</p>
+          <p>Chẳng biết là tình cờ hay em đã khẽ sắp xếp, người cầm lẵng hoa đứng trước mặt tôi lại là em. Em nhìn tôi và cười, một nụ cười tươi mà dịu dàng đến lạ.</p>
+          <div style="background: rgba(120, 83, 56, 0.08); border-left: 3px solid #8a5e3c; border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 12px 0; font-style: italic; color: #4d331f;">
+            Chỉ một khoảnh khắc ngắn ngủi thôi, mà lòng tôi bỗng xao xuyến.
+          </div>
+          <p>Từ hôm ấy, mỗi ngày em lại có thêm một điều nho nhỏ khiến tôi thích em hơn một chút. Tôi chẳng nói với ai, cũng chẳng dám thừa nhận với chính mình. Nhưng tôi biết, lớp băng trong tim mình đang chậm rãi tan ra.</p>`
+        }
+      },
+      {
+        left: {
+          chapter: "CHƯƠNG 4 • NHỮNG CÂU HỎI CHƯA CÓ LỜI GIẢI",
+          heading: "Khi Tim Khẽ Nhói Lên",
+          body: `<p class="page-drop-cap">Có lẽ phải đến khi tim mình khẽ nhói lên, tôi mới biết mình đã thích em nhiều hơn mình tưởng.</p>
+          <p>Hôm ấy, tôi vô tình nghe em nói với một chị đồng nghiệp, nhờ chị giới thiệu một cô gái cho em. Tôi đứng lặng mất vài giây, không biết mình nên làm gì, cũng không biết mình đang cảm thấy gì.</p>
+          <p>À, thì ra mình cũng chỉ là một trong nhiều lựa chọn của em. Tôi tự hỏi, liệu đó là bản năng thích chinh phục, là chút tò mò, hay chỉ là một phép thử xem tôi có ghen hay không. Bao nhiêu câu hỏi cứ lởn vởn trong đầu, mà câu nào cũng chưa có lời đáp.</p>
+          <p>Mấy ngày sau, đồng nghiệp trêu chọc tôi bằng những câu nói vu vơ. Trong văn phòng, ai đó bật lên những bài hát như viết riêng cho tâm trạng của tôi. Mắt tôi rưng rưng, nhưng tôi đã khẽ nén lại, vì nơi đó không phải là chỗ để khóc.</p>
+          <p>Rồi em lại quan tâm tôi như mọi khi. Ánh mắt em nhìn tôi vẫn dịu dàng, như thể trong lòng em chỉ có một mình tôi. Và tôi, như bao cô gái đang thích một người, lại mềm lòng và nguôi ngoai.</p>`
+        },
+        right: {
+          chapter: "CHƯƠNG 4 • DƯ ÂM",
+          heading: "Quãng Đường Về Không Lời",
+          body: `<p class="page-drop-cap">Một buổi chiều tan làm, chị đồng nghiệp vẫn hay chở tôi về lại có việc phải đi sớm. Lần đầu tiên, em đưa tôi về. Cả công ty rộn ràng như có chuyện vui. Ai cũng biết hai đứa thích thầm nhau, chỉ là chẳng ai đủ can đảm nói ra trước.</p>
+          <p>Tôi đã rất bất ngờ khi thấy em gạt sẵn chỗ để chân cho tôi, lại đeo balo ra trước ngực để tôi ngồi phía sau được thoải mái hơn. Những điều nhỏ xíu thôi, mà sao tôi nhớ mãi.</p>
+          <p>Suốt quãng đường, chúng tôi không nói với nhau câu nào. Em không còn hoạt bát như lúc ở văn phòng, và tôi cảm nhận được em đang căng thẳng, có chút hồi hộp.</p>
+          <div style="background: rgba(216, 190, 134, 0.16); border: 1px dashed #b88a44; border-radius: 8px; padding: 12px 14px; margin-top: 14px; font-family: 'Cormorant Garamond', serif; font-size: 13.5px; line-height: 1.7; color: #4a3319;">
+            <em>Gió chiều thổi nhẹ qua. Hai người lặng im, mà lòng tôi bình yên đến lạ, suốt quãng đường về.</em>
+          </div>`
+        }
+      },
+      {
+        left: {
+          chapter: "CHƯƠNG 5 • CÂU TRẢ LỜI",
+          heading: "Không Còn Khóc Nữa",
+          body: `<p class="page-drop-cap">Tôi đã nghĩ chuyện của hai đứa sẽ sang một trang mới. Nhưng cuộc đời đôi khi lại có những ngã rẽ mình không ngờ tới.</p>
+          <p>Ngày hôm sau, chị đồng nghiệp lại giới thiệu cho em một cô gái khác, dù chị biết hai đứa đang thích nhau. Nếu em không để tâm thì có lẽ cũng chẳng có gì đáng nói. Nhưng em đã nhắn tin với cô ấy.</p>
+          <p>Vài tin nhắn em gửi cho cô gái đó vô tình rơi vào group công ty, rồi được thu hồi ngay sau đó. Tôi chưa kịp đọc. Nhưng qua những lời bóng gió của mọi người, tôi cũng đã hiểu.</p>
+          <p>Bạn có đoán được lúc ấy tôi cảm thấy thế nào không? Có lẽ bạn nghĩ tôi sẽ đau và khóc nhiều hơn cả lần đầu.</p>
+          <p>Lạ thay, tôi không khóc. Tôi chỉ nhẹ nhàng nghĩ, có lẽ người này không phải là người có thể đi cùng mình đường dài. Và trong lòng bỗng thấy nhẹ đi, vì những câu hỏi bấy lâu cuối cùng đã có lời đáp.</p>
+          <p>Cô gái của ba năm trước hẳn sẽ khóc, sẽ tự hỏi mình đã thiếu sót điều gì. Còn tôi của bây giờ đã hiểu rằng, một người không chọn mình không có nghĩa là mình chưa đủ tốt. Chỉ là họ không phải người dành cho mình mà thôi.</p>`
+        },
+        right: {
+          chapter: "LỜI KẾT • NGẨNG ĐẦU LÊN",
+          heading: "Chiếc Vương Miện Vẫn Ở Đó",
+          body: `<p>Một hôm, tôi tình cờ đọc được một câu nói khiến mình bật cười:</p>
+          <div style="background: rgba(120, 83, 56, 0.1); border-left: 3px solid #8a5e3c; border-radius: 0 8px 8px 0; padding: 12px 14px; margin: 12px 0; font-family: 'Cormorant Garamond', serif; font-size: 14px; line-height: 1.7; color: #3f2614;">
+            <strong>“Tại sao phải héo úa vì một kẻ ất ơ. Ngẩng đầu lên công chúa, vương miện rơi bây giờ.”</strong>
+          </div>
+          <p>Ừ nhỉ, sao mình phải buồn mãi? Tôi có một công việc mình yêu, có những đam mê của riêng mình, và có một gia đình luôn thương tôi vô điều kiện. Có lẽ, người nên tiếc nuối không phải là tôi.</p>
+          <p>Nhìn lại hai mối tình, tôi thấy mình đã lớn lên từng chút một. Cô gái năm 2023 từng cần một ai đó chứng minh rằng mình đáng được yêu. Còn cô gái năm 2026 đã tự mình hiểu được điều đó, một cách rất nhẹ nhàng.</p>
+          <p>Tôi không còn giận ai, cũng chẳng còn tiếc nuối điều gì. Tôi biết ơn cả hai người, vì đã dạy tôi cách độc lập và cách thương lấy chính mình. Giờ đây, ai thương tôi, tôi trân trọng. Ai không thương, tôi cũng mỉm cười cho qua, vì tôi đã thôi mong đợi.</p>
+          <p>Và chiếc vương miện, hóa ra vẫn nằm yên trên đầu tôi từ trước đến giờ. Chỉ là đến bây giờ, tôi mới nhận ra nó thôi.</p>
+          <p style="font-size: 12.5px; color: #785338; font-style: italic; text-align: right; margin-top: 12px; font-weight: 600;">— TN —</p>`
         }
       }
     ]
@@ -747,7 +825,7 @@ function buildShelf(container) {
 
       <div class="spine-tail-imprint">
         <span class="imprint-icon">❦</span>
-        <span class="imprint-text">CARA</span>
+        <span class="imprint-text">${b.imprintText || 'CARA'}</span>
       </div>
 
       <div class="paperback-edge-fold bottom"></div>
@@ -1366,24 +1444,30 @@ function autoPaginateStory(pagesData) {
 
   if (isMobile) {
     const pageWidth = Math.min(window.innerWidth * 0.45, 185);
-    targetContentWidth = Math.max(125, pageWidth - 22);
-    maxPageContentHeight = 270;
+    const pageHeight = pageWidth * 1.44;
+    targetContentWidth = Math.max(120, pageWidth - 22);
+    maxPageContentHeight = Math.max(165, Math.floor(pageHeight - 54));
   } else if (isTablet) {
     const pageWidth = Math.min(window.innerWidth * 0.44, 240);
+    const pageHeight = pageWidth * 1.44;
     targetContentWidth = Math.max(160, pageWidth - 32);
-    maxPageContentHeight = 310;
+    maxPageContentHeight = Math.max(210, Math.floor(pageHeight - 66));
   }
 
   const measureBox = document.createElement('div');
+  measureBox.className = 'book-3d';
   measureBox.style.cssText = `
     position: fixed;
     top: -9999px;
     left: -9999px;
     width: ${targetContentWidth}px;
+    height: auto !important;
     box-sizing: border-box;
     visibility: hidden;
     pointer-events: none;
     z-index: -999;
+    transform: none !important;
+    rotate: none !important;
   `;
   document.body.appendChild(measureBox);
 
@@ -1411,8 +1495,8 @@ function autoPaginateStory(pagesData) {
     const testHeight = (currentBlocks, nextBlock) => {
       const chapterFont = isMobile ? '8px' : '9.5px';
       const headingFont = isMobile ? '11.5px' : (isTablet ? '14px' : '16px');
-      const bodyFont = isMobile ? '11px' : (isTablet ? '13px' : '14.5px');
-      const bodyLine = isMobile ? '1.4' : '1.52';
+      const bodyFont = isMobile ? '10.5px' : (isTablet ? '13px' : '14.5px');
+      const bodyLine = isMobile ? '1.35' : '1.52';
 
       measureBox.innerHTML = `
         <div class="story-page-content" style="width:${targetContentWidth}px; height:auto !important; min-height:0 !important; display:flex; flex-direction:column; justify-content:flex-start; box-sizing:border-box;">
@@ -1428,7 +1512,79 @@ function autoPaginateStory(pagesData) {
       return contentEl ? contentEl.offsetHeight : 0;
     };
 
-    childBlocks.forEach(block => {
+    // Nếu 1 khối đơn lẻ (VD: hộp lời bài hát nhiều đoạn hoặc đoạn văn dài) tự nó cao hơn trang -> tự động tách nhỏ để KHÔNG BAO GIỜ mất chữ
+    const expandOversizedBlock = (block) => {
+      if (testHeight([], block) <= maxPageContentHeight) return [block];
+
+      const tag = block.tagName;
+      // 1. Hộp thơ / lời nhạc có <br>
+      if (tag === 'DIV' && /<br\s*\/?>/i.test(block.innerHTML)) {
+        const hasEm = /^[\s]*<em[\s>]/i.test(block.innerHTML.trim());
+        const rawInner = hasEm
+          ? block.innerHTML.trim().replace(/^<em[^>]*>/i, '').replace(/<\/em>$/i, '')
+          : block.innerHTML;
+        let parts = rawInner.split(/<br\s*\/?>\s*<br\s*\/?>/i).map(s => s.trim()).filter(Boolean);
+        if (parts.length <= 1) {
+          parts = rawInner.split(/<br\s*\/?>/i).map(s => s.trim()).filter(Boolean);
+        }
+        if (parts.length > 1) {
+          const makeBox = (arr) => {
+            const clone = block.cloneNode(false);
+            const joined = arr.join('<br><br>');
+            clone.innerHTML = hasEm ? `<em>${joined}</em>` : joined;
+            return clone;
+          };
+          const out = [];
+          let acc = [];
+          parts.forEach(part => {
+            const candidate = makeBox([...acc, part]);
+            if (acc.length > 0 && testHeight([], candidate) > maxPageContentHeight) {
+              out.push(makeBox(acc));
+              acc = [part];
+            } else {
+              acc.push(part);
+            }
+          });
+          if (acc.length > 0) out.push(makeBox(acc));
+          return out;
+        }
+      }
+
+      // 2. Đoạn văn <p> quá dài -> tách theo câu
+      if (tag === 'P') {
+        const sentences = block.innerHTML.split(/(?<=[.!?…])\s+/).filter(Boolean);
+        if (sentences.length > 1) {
+          const makeP = (arr, isFirst) => {
+            const clone = block.cloneNode(false);
+            if (!isFirst) clone.classList.remove('page-drop-cap');
+            clone.innerHTML = arr.join(' ');
+            return clone;
+          };
+          const out = [];
+          let acc = [];
+          sentences.forEach(sent => {
+            const candidate = makeP([...acc, sent], out.length === 0);
+            if (acc.length > 0 && testHeight([], candidate) > maxPageContentHeight) {
+              out.push(makeP(acc, out.length === 0));
+              acc = [sent];
+            } else {
+              acc.push(sent);
+            }
+          });
+          if (acc.length > 0) out.push(makeP(acc, out.length === 0));
+          return out;
+        }
+      }
+
+      return [block];
+    };
+
+    const normalizedBlocks = [];
+    childBlocks.forEach(b => {
+      expandOversizedBlock(b).forEach(sub => normalizedBlocks.push(sub));
+    });
+
+    normalizedBlocks.forEach(block => {
       if (currentPageBlocks.length > 0 && testHeight(currentPageBlocks, block) > maxPageContentHeight) {
         paginatedPages.push({
           chapter: section.chapter || '',
@@ -1480,7 +1636,7 @@ function render3DFlipBook(book) {
       <div class="cover-volume-tag">${book.isStandalone ? 'ĐỘC BẢN KÝ ỨC' : (book.tagId || 'TẬP KÝ ỨC')}</div>
       <h2 class="cover-main-title">${(book.title || 'Cuốn Sổ Nhạc Ký Ức').replace(/\n/g, '<br>')}</h2>
       <div class="cover-sub-author">${book.author || 'Tủ Sách Tiệm Nhỏ Suy Tư'}</div>
-      <div class="cover-open-hint">✨ Nhấp vào bìa để lật mở trang</div>
+      <div class="cover-open-hint">Chạm để mở sách</div>
     </div>
     <div class="back">
       <div class="inside-cover-bookplate">
@@ -1589,7 +1745,7 @@ function render3DFlipBook(book) {
           Lưu giữ & Phát hành tại Tiệm Nhỏ Suy Tư
         </div>
       </div>
-      <div class="cover-open-hint">✨ Nhấp để lật lại trang trước</div>
+      <div class="cover-open-hint">Chạm để lật lại</div>
     </div>
   `;
   bookPages.push(pageBackCover);
@@ -2236,6 +2392,38 @@ function stopCurrentAudio() {
   }
 }
 
+function pauseCurrentAudio() {
+  // Hủy các nốt synthesizer (nếu đang chạy fallback synth)
+  if (melodyTimeouts && melodyTimeouts.length > 0) {
+    melodyTimeouts.forEach(t => clearTimeout(t));
+    melodyTimeouts = [];
+  }
+  if (activeOscillators && activeOscillators.length > 0) {
+    activeOscillators.forEach(item => {
+      try {
+        if (item && item.gain && audioCtx) {
+          item.gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.1);
+        }
+        setTimeout(() => {
+          try { if (item && item.osc) item.osc.stop(); } catch (e) { }
+        }, 120);
+      } catch (e) { }
+    });
+    activeOscillators = [];
+  }
+  if (synthOsc) {
+    try { synthOsc.stop(); } catch (e) { }
+    synthOsc = null;
+  }
+
+  // Tạm dừng bài MP3 nhưng GIỮ NGUYÊN vị trí thời gian hiện tại (currentTime)
+  if (realAudioPlayer) {
+    try {
+      realAudioPlayer.pause();
+    } catch (e) { }
+  }
+}
+
 function playPianoNote(freq, duration, startTime, volume = 0.22) {
   if (!audioCtx || !masterGain || !freq) return;
 
@@ -2391,6 +2579,17 @@ function playSynthMelody() {
     audioCtx.resume();
   }
 
+  // Nếu cùng bài MP3 đang tạm dừng -> tiếp tục phát ngay tại đúng vị trí đã dừng!
+  if (realAudioPlayer && currentBook && currentBook.audioSrc && realAudioPlayer._bookSrc === currentBook.audioSrc) {
+    try {
+      const resumePromise = realAudioPlayer.play();
+      if (resumePromise !== undefined) {
+        resumePromise.catch(() => { });
+      }
+      return;
+    } catch (e) { }
+  }
+
   stopCurrentAudio();
 
   // 1. Nếu cuốn sách được chọn là "Những Vệt Mưa Đêm" hoặc có bài hát "Đếm Thời Gian"
@@ -2398,6 +2597,7 @@ function playSynthMelody() {
     if (currentBook.audioSrc) {
       try {
         const audio = new Audio(currentBook.audioSrc);
+        audio._bookSrc = currentBook.audioSrc;
         audio.volume = 0.85;
         realAudioPlayer = audio;
 
@@ -2433,6 +2633,7 @@ function playSynthMelody() {
     if (currentBook.audioSrc) {
       try {
         const audio = new Audio(currentBook.audioSrc);
+        audio._bookSrc = currentBook.audioSrc;
         audio.volume = 0.85;
         realAudioPlayer = audio;
 
@@ -2468,6 +2669,7 @@ function playSynthMelody() {
     if (currentBook.audioSrc) {
       try {
         const audio = new Audio(currentBook.audioSrc);
+        audio._bookSrc = currentBook.audioSrc;
         audio.volume = 0.85;
         realAudioPlayer = audio;
 
@@ -2498,7 +2700,28 @@ function playSynthMelody() {
     }
   }
 
-  // 4. Mặc định cho các cuốn sách khác: Ambient pad ấm áp theo cung bậc
+  // 4. Các cuốn sách có file audioSrc riêng (ví dụ: "Thương Mình Trước Đã" - Veda Mektubu)
+  if (currentBook && currentBook.audioSrc) {
+    try {
+      const audio = new Audio(currentBook.audioSrc);
+      audio._bookSrc = currentBook.audioSrc;
+      audio.volume = 0.85;
+      audio.loop = true;
+      realAudioPlayer = audio;
+
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          realAudioPlayer = null;
+        });
+      }
+      return;
+    } catch (e) {
+      realAudioPlayer = null;
+    }
+  }
+
+  // 5. Mặc định cho các cuốn sách khác: Ambient pad ấm áp theo cung bậc
   const osc1 = audioCtx.createOscillator();
   const osc2 = audioCtx.createOscillator();
   const synthGain = audioCtx.createGain();
@@ -2709,8 +2932,8 @@ function togglePlayMaster() {
       playSynthMelody();
     });
   } else {
-    // Tắt âm thanh ngay lập tức và nhấc cần kim về
-    stopCurrentAudio();
+    // Tạm dừng âm thanh (ghi nhớ vị trí hiện tại) và nhấc cần kim về
+    pauseCurrentAudio();
     animateTonearm(false);
   }
 }
