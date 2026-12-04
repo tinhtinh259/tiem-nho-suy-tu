@@ -6,5 +6,11 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS"
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "BOOK_LIKES",
+      "id": "e817d7233a4a4775b25f09a25562edd2"
+    }
+  ]
 }
