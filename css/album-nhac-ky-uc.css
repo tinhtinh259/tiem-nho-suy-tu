@@ -2308,9 +2308,7 @@ body.album-page {
 .overlay {
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at 50% 40%, rgba(20, 13, 8, 0.94) 0%, rgba(4, 2, 1, 0.98) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: radial-gradient(circle at 50% 40%, rgba(20, 13, 8, 0.96) 0%, rgba(4, 2, 1, 0.99) 100%);
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -2320,6 +2318,7 @@ body.album-page {
   pointer-events: none;
   transition: opacity 0.35s ease, visibility 0.35s ease;
   padding: 1.5rem 1rem;
+  isolation: isolate;
 }
 
 .overlay.open {
@@ -2344,21 +2343,23 @@ body.album-page {
 
 /* Topbar Controls */
 .flipbook-topbar {
+  position: relative;
+  z-index: 50;
+  isolation: isolate;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   padding: 9px 16px;
-  background: linear-gradient(135deg, rgba(28, 18, 12, 0.94) 0%, rgba(45, 28, 18, 0.92) 100%);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  background: linear-gradient(135deg, rgba(28, 18, 12, 0.97) 0%, rgba(45, 28, 18, 0.96) 100%);
   border: 1px solid rgba(230, 190, 120, 0.45);
   border-radius: 24px;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 235, 180, 0.12) inset;
   margin-bottom: 20px;
   flex-wrap: nowrap;
   box-sizing: border-box;
+  transform: translateZ(0);
 }
 
 .flipbook-meta-badge {
@@ -2672,6 +2673,9 @@ body.album-page {
 
 /* 3D Viewport */
 .flipbook-viewport {
+  position: relative;
+  z-index: 10;
+  isolation: isolate;
   width: 100%;
   min-height: 520px;
   display: flex;
@@ -3653,6 +3657,10 @@ body.album-page {
 }
 
 @media (max-width: 768px) {
+  .overlay {
+    padding: 0.75rem 0.5rem;
+  }
+
   /* Đồng bộ padding tất cả các section như dedication-section */
   .album-wrapper {
     padding: 24px 20px 50px 20px !important;
