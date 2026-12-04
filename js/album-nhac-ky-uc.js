@@ -3304,7 +3304,13 @@ function renderBookLikeButton(bookId, count) {
   currentBookLikeCount = Math.max(0, Number(count) || 0);
   btn.classList.toggle('is-liked', isLiked);
   if (iconEl) iconEl.textContent = isLiked ? '♥' : '♡';
-  countEl.textContent = String(currentBookLikeCount);
+  if (currentBookLikeCount > 0) {
+    countEl.textContent = String(currentBookLikeCount);
+    countEl.style.display = '';
+  } else {
+    countEl.textContent = '';
+    countEl.style.display = 'none';
+  }
   btn.setAttribute('title', isLiked ? 'Bỏ thả tim' : 'Thả tim cho quyển sách này');
 }
 
