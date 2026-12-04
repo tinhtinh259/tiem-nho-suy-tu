@@ -1345,6 +1345,7 @@ function openModal(book, idx, clickedElement) {
     playSynthMelody();
   }
   updateBookAudioButtonState();
+  loadBookLikes(book.id);
 
   const badgeLine = document.getElementById('flipbookBadgeLine');
   if (badgeLine) {
@@ -1953,6 +1954,14 @@ function initEventListeners() {
     btnToggleBookAudio.addEventListener('click', function (e) {
       e.stopPropagation();
       togglePlayMaster();
+    });
+  }
+
+  const btnLikeBook = document.getElementById('btnLikeBook');
+  if (btnLikeBook) {
+    btnLikeBook.addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggleBookLike();
     });
   }
 
@@ -3243,6 +3252,151 @@ function initTonearmInteractions() {
   }
 
   tonearm.addEventListener('pointerdown', onPointerDown);
+}
+
+// ==========================================================================
+// BOOK LIKE / HEART SYSTEM (Cloudflare KV /api/likes + localStorage fallback)
+// ==========================================================================
+const BOOK_LIKED_STORAGE_KEY = 'tiemnho_liked_books_v1';
+const BOOK_LOCAL_COUNTS_KEY = 'tiemnho_book_like_counts_v1';
+let currentBookLikeCount = 0;
+let isLikeRequestInFlight = false;
+
+function getLikedBooksMap() {
+  try {
+    return JSON.parse(localStorage.getItem(BOOK_LIKED_STORAGE_KEY) || '{}');
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveLikedBooksMap(map) {
+  try {
+    localStorage.setItem(BOOK_LIKED_STORAGE_KEY, JSON.stringify(map));
+  } catch (e) { }
+}
+
+function getLocalLikeCountsMap() {
+  try {
+    return JSON.parse(localStorage.getItem(BOOK_LOCAL_COUNTS_KEY) || '{}');
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveLocalLikeCount(bookId, count) {
+  try {
+    const map = getLocalLikeCountsMap();
+    map[bookId] = Math.max(0, Number(count) || 0);
+    localStorage.setItem(BOOK_LOCAL_COUNTS_KEY, JSON.stringify(map));
+  } catch (e) { }
+}
+
+function renderBookLikeButton(bookId, count) {
+  const btn = document.getElementById('btnLikeBook');
+  const countEl = document.getElementById('bookLikeCount');
+  if (!btn || !countEl) return;
+
+  const likedMap = getLikedBooksMap();
+  const isLiked = Boolean(likedMap[bookId]);
+  const iconEl = btn.querySelector('.like-heart-icon');
+
+  currentBookLikeCount = Math.max(0, Number(count) || 0);
+  btn.classList.toggle('is-liked', isLiked);
+  if (iconEl) iconEl.textContent = isLiked ? '♥' : '♡';
+  countEl.textContent = String(currentBookLikeCount);
+  btn.setAttribute('title', isLiked ? 'Bỏ thả tim' : 'Thả tim cho quyển sách này');
+}
+
+function spawnLikeHearts(btn) {
+  if (!btn) return;
+  [-10, 10].forEach(dx => {
+    const span = document.createElement('span');
+    span.className = 'like-float-heart';
+    span.textContent = '♥';
+    span.style.setProperty('--dx', dx + 'px');
+    btn.appendChild(span);
+    setTimeout(() => span.remove(), 780);
+  });
+}
+
+async function loadBookLikes(bookId) {
+  if (!bookId) return;
+  const localCounts = getLocalLikeCountsMap();
+  const likedMap = getLikedBooksMap();
+  const initialLocal = Math.max(localCounts[bookId] || 0, likedMap[bookId] ? 1 : 0);
+  renderBookLikeButton(bookId, initialLocal);
+
+  if (window.location.protocol === 'file:') return;
+  try {
+    const res = await fetch(`/api/likes?id=${encodeURIComponent(bookId)}`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && data.ok && data.configured && typeof data.count === 'number') {
+      if (typeof data.liked === 'boolean') {
+        const latestMap = getLikedBooksMap();
+        if (data.liked) latestMap[bookId] = true;
+        else delete latestMap[bookId];
+        saveLikedBooksMap(latestMap);
+      }
+      if (currentBook && currentBook.id === bookId) {
+        saveLocalLikeCount(bookId, data.count);
+        renderBookLikeButton(bookId, data.count);
+      }
+    }
+  } catch (e) { }
+}
+
+async function toggleBookLike() {
+  if (!currentBook || !currentBook.id || isLikeRequestInFlight) return;
+  const bookId = currentBook.id;
+  const btn = document.getElementById('btnLikeBook');
+
+  const likedMap = getLikedBooksMap();
+  const wasLiked = Boolean(likedMap[bookId]);
+  const nextLiked = !wasLiked;
+  const action = nextLiked ? 'like' : 'unlike';
+
+  // Cập nhật ngay trên giao diện (Optimistic UI)
+  if (nextLiked) {
+    likedMap[bookId] = true;
+    spawnLikeHearts(btn);
+  } else {
+    delete likedMap[bookId];
+  }
+  saveLikedBooksMap(likedMap);
+
+  const optimisticCount = Math.max(0, currentBookLikeCount + (nextLiked ? 1 : -1));
+  saveLocalLikeCount(bookId, optimisticCount);
+  renderBookLikeButton(bookId, optimisticCount);
+
+  if (window.location.protocol === 'file:') return;
+  isLikeRequestInFlight = true;
+  try {
+    const res = await fetch('/api/likes', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: bookId, action })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.ok && data.configured && typeof data.count === 'number') {
+        if (typeof data.liked === 'boolean') {
+          const latestMap = getLikedBooksMap();
+          if (data.liked) latestMap[bookId] = true;
+          else delete latestMap[bookId];
+          saveLikedBooksMap(latestMap);
+        }
+        saveLocalLikeCount(bookId, data.count);
+        if (currentBook && currentBook.id === bookId) {
+          renderBookLikeButton(bookId, data.count);
+        }
+      }
+    }
+  } catch (e) {
+  } finally {
+    isLikeRequestInFlight = false;
+  }
 }
 
 // ==========================================================================

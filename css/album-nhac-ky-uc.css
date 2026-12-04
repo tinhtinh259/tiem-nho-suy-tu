@@ -2409,6 +2409,86 @@ body.album-page {
   padding: 2px 0;
 }
 
+.flipbook-quick-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flipbook-like-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 190, 120, 0.36);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f6e7cb;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.flipbook-like-btn:hover {
+  border-color: rgba(244, 140, 148, 0.65);
+  background: rgba(235, 105, 115, 0.14);
+  color: #fff;
+  transform: translateY(-1.5px);
+}
+
+.flipbook-like-btn:active {
+  transform: scale(0.94);
+}
+
+.flipbook-like-btn .like-heart-icon {
+  font-size: 13px;
+  line-height: 1;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.flipbook-like-btn .like-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.flipbook-like-btn.is-liked {
+  background: linear-gradient(135deg, rgba(235, 105, 115, 0.24) 0%, rgba(190, 68, 86, 0.28) 100%);
+  border-color: rgba(246, 146, 154, 0.72);
+  color: #ffe8ea;
+  box-shadow: 0 4px 14px rgba(235, 105, 115, 0.28);
+}
+
+.flipbook-like-btn.is-liked .like-heart-icon {
+  color: #ff7e8b;
+  animation: bookHeartPop 0.42s cubic-bezier(0.175, 0.885, 0.32, 1.45);
+}
+
+@keyframes bookHeartPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.42); }
+  100% { transform: scale(1); }
+}
+
+.like-float-heart {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  font-size: 11px;
+  color: #ff8c98;
+  pointer-events: none;
+  animation: likeFloatUp 0.75s ease-out forwards;
+}
+
+@keyframes likeFloatUp {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -28px) scale(1.25); }
+}
+
 .flipbook-audio-btn {
   background: linear-gradient(135deg, rgba(235, 196, 120, 0.15) 0%, rgba(184, 134, 45, 0.22) 100%);
   border: 1px solid rgba(230, 190, 120, 0.48);
@@ -3743,8 +3823,24 @@ body.album-page {
     min-width: 0;
   }
 
-  .flipbook-audio-btn {
+  .flipbook-quick-actions {
     grid-column: 2 / 3;
+    justify-self: end;
+    gap: 5px;
+  }
+
+  .flipbook-like-btn {
+    font-size: 10.5px;
+    padding: 4px 8px;
+    gap: 4px;
+  }
+
+  .flipbook-like-btn .like-heart-icon {
+    font-size: 11.5px;
+  }
+
+  .flipbook-audio-btn {
+    grid-column: auto;
     font-size: 10.5px;
     padding: 4px 10px 4px 8px;
     gap: 6px;
@@ -4065,8 +4161,24 @@ body.album-page {
     min-width: 0;
   }
 
-  .flipbook-audio-btn {
+  .flipbook-quick-actions {
     grid-column: 2 / 3;
+    justify-self: end;
+    gap: 5px;
+  }
+
+  .flipbook-like-btn {
+    font-size: 10px;
+    padding: 4px 7px;
+    gap: 3px;
+  }
+
+  .flipbook-like-btn .like-heart-icon {
+    font-size: 11px;
+  }
+
+  .flipbook-audio-btn {
+    grid-column: auto;
     font-size: 10.5px;
     padding: 4px 10px 4px 8px;
     gap: 6px;
