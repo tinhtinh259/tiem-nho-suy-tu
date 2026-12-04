@@ -1685,8 +1685,8 @@ function render3DFlipBook(book) {
     ` : `
       <div class="front">
         <div class="story-page-content" style="justify-content: center; text-align: center;">
-          <div style="font-size: 24px; color: #8c5b1d; margin-bottom: 8px;">❦</div>
-          <p style="font-family: 'IM Fell English', serif; font-style: italic; color: #7a5a3a;">Khoảng lặng ký ức</p>
+          <div class="blank-page-ornament" style="font-size: 24px; color: #8c5b1d; margin-bottom: 8px;">❦</div>
+          <p class="blank-page-quote" style="font-family: 'IM Fell English', serif; font-style: italic; color: #7a5a3a;">Khoảng lặng ký ức</p>
         </div>
         <div class="page-footer-num">Trang ${leftNum}</div>
       </div>
@@ -1704,8 +1704,8 @@ function render3DFlipBook(book) {
     ` : `
       <div class="back">
         <div class="story-page-content" style="justify-content: center; text-align: center;">
-          <div style="font-size: 24px; color: #8c5b1d; margin-bottom: 8px;">❦</div>
-          <p style="font-family: 'IM Fell English', serif; font-style: italic; color: #7a5a3a; font-size: 13.5px;">
+          <div class="blank-page-ornament" style="font-size: 24px; color: #8c5b1d; margin-bottom: 8px;">❦</div>
+          <p class="blank-page-quote" style="font-family: 'IM Fell English', serif; font-style: italic; color: #7a5a3a; font-size: 13.5px;">
             "Có những trang sách sinh ra để giữ lại một khoảng trống bình yên..."
           </p>
         </div>
