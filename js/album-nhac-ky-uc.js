@@ -1550,9 +1550,11 @@ function autoPaginateStory(pagesData) {
         }
       }
 
-      // 2. Đoạn văn <p> quá dài -> tách theo câu
+      // 2. Đoạn văn <p> quá dài -> tách theo câu (tương thích 100% mọi phiên bản Safari iOS, không dùng regex lookbehind)
       if (tag === 'P') {
-        const sentences = block.innerHTML.split(/(?<=[.!?…])\s+/).filter(Boolean);
+        const sentences = (block.innerHTML.match(/[^.!?…]+[.!?…]+(?:\s+|$)|[^.!?…]+$/g) || [block.innerHTML])
+          .map(s => s.trim())
+          .filter(Boolean);
         if (sentences.length > 1) {
           const makeP = (arr, isFirst) => {
             const clone = block.cloneNode(false);
