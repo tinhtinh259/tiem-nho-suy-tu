@@ -1930,3 +1930,210 @@ body > .letter.dragging {
     padding: 18px 16px;
   }
 }
+
+/* Archive Link Button on thu-cua-ban.html */
+.mailbox-archive-link-wrap {
+  text-align: center;
+  margin-top: 28px;
+}
+
+.mailbox-archive-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7d1c1c 0%, #9b2c2c 100%);
+  color: #fffaf0;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(125, 28, 28, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mailbox-archive-link-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(125, 28, 28, 0.3);
+}
+
+/* Archive Page (hom-thu-tiem-nho.html): Collapse Accordion & Pagination */
+.archive-page-section {
+  padding-top: 46px;
+}
+
+.archive-top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.archive-top-actions .mailbox-search-wrap {
+  flex: 1 1 320px;
+  margin: 0;
+}
+
+.archive-write-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #7d1c1c;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.archive-write-btn:hover {
+  background: #962424;
+  transform: translateY(-1px);
+}
+
+.archive-status-bar {
+  text-align: center;
+  font-size: 13px;
+  color: #8a7868;
+  margin-bottom: 18px;
+}
+
+.archive-accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.archive-accordion-item {
+  background: #fffcf6;
+  border: 1px solid rgba(196, 154, 108, 0.42);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(44, 34, 30, 0.04);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.archive-accordion-item.is-open {
+  border-color: rgba(125, 28, 28, 0.38);
+  box-shadow: 0 12px 28px rgba(125, 28, 28, 0.08);
+}
+
+.archive-accordion-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.archive-trigger-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.archive-trigger-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.archive-pen-name {
+  font-size: 13.5px;
+  color: #4a392d;
+}
+
+.archive-question-preview {
+  font-size: 14px;
+  color: #6e5d4f;
+  font-style: italic;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.archive-chevron {
+  font-size: 18px;
+  color: #7d1c1c;
+  flex-shrink: 0;
+  transition: transform 0.28s ease;
+}
+
+.archive-accordion-item.is-open .archive-chevron {
+  transform: rotate(180deg);
+}
+
+.archive-accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s ease;
+}
+
+.archive-accordion-item.is-open .archive-accordion-body {
+  grid-template-rows: 1fr;
+}
+
+.archive-accordion-inner {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 22px;
+}
+
+.archive-accordion-item.is-open .archive-accordion-inner {
+  padding: 0 22px 22px;
+}
+
+.archive-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.archive-pagination .page-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(196, 154, 108, 0.5);
+  background: #fffcf6;
+  color: #4a392d;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.archive-pagination .page-btn:hover:not(:disabled) {
+  border-color: #7d1c1c;
+  color: #7d1c1c;
+}
+
+.archive-pagination .page-btn.active {
+  background: #7d1c1c;
+  border-color: #7d1c1c;
+  color: #fff;
+}
+
+.archive-pagination .page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

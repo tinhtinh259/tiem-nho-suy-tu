@@ -491,13 +491,14 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (e) { }
 
     const allLetters = loaded.length > 0 ? loaded : fallbackItems;
-    renderMailboxCards(allLetters);
+    const PREVIEW_LIMIT = 3;
+    renderMailboxCards(allLetters.slice(0, PREVIEW_LIMIT));
 
     if (mailboxSearch) {
       mailboxSearch.addEventListener("input", () => {
         const q = mailboxSearch.value.trim().toLowerCase().replace(/^#/, "");
         if (!q) {
-          renderMailboxCards(allLetters);
+          renderMailboxCards(allLetters.slice(0, PREVIEW_LIMIT));
           return;
         }
         const filtered = allLetters.filter(it =>
@@ -505,7 +506,7 @@ document.addEventListener("DOMContentLoaded", () => {
             .toLowerCase()
             .includes(q)
         );
-        renderMailboxCards(filtered);
+        renderMailboxCards(filtered.slice(0, 6));
       });
     }
   }
