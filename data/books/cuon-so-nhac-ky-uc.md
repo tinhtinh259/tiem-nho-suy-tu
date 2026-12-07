@@ -1,7 +1,7 @@
 ---
 id: vol-1
 isStandalone: false
-title: "Tập 1 | Cuốn Sổ Nhạc Ký Ức"
+title: "Mua Nụ Cười Của Bạn"
 author: "Chân Lý Vô Tri • Tiệm Nhỏ sưu tầm"
 songTitle: "Veda Mektubu"
 songArtist: "Original Soundtrack"

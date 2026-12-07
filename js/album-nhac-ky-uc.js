@@ -6,7 +6,7 @@
 const MASTER_BOOKS = [
   {
     id: "vol-1",
-    title: "Tập 1\n Cuốn Sổ Nhạc Ký Ức",
+    title: "Mua Nụ Cười Của Bạn",
     author: "Chân Lý Vô Tri • Tiệm Nhỏ sưu tầm",
     songTitle: "Veda Mektubu",
     songArtist: "Original Soundtrack",
