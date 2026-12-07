@@ -1,0 +1,112 @@
+media:
+  - name: album-images
+    label: Ảnh Tủ Sách & Bản Thảo
+    input: images/album
+    output: images/album
+    categories: [image]
+  - name: book-images
+    label: Ảnh Minh Họa Trong Sách
+    input: images/book
+    output: images/book
+    categories: [image]
+  - name: audio
+    label: Nhạc Nền Sách (.mp3)
+    input: audio
+    output: audio
+
+content:
+  - name: books
+    label: Tủ Sách Ký Ức (Sách 3D)
+    type: collection
+    path: data/books
+    exclude:
+      - README.md
+      - _template.md
+      - index.json
+    filename: "{fields.id}.md"
+    view:
+      fields: [title, author, id]
+    fields:
+      - name: id
+        label: Mã sách (ID duy nhất, viết liền không dấu)
+        type: string
+        required: true
+        description: "Ví dụ: mua-thu-ha-noi (giữ nguyên mã cũ để không mất số tim)"
+      - name: title
+        label: Tên sách (dùng dấu | để xuống dòng trên bìa)
+        type: string
+        required: true
+      - name: author
+        label: Tác giả / Bút danh
+        type: string
+        required: true
+      - name: tagAlias
+        label: Dòng mô tả ngắn (hiện dưới tên sách)
+        type: string
+      - name: tagId
+        label: Nhãn gáy / Tag nhỏ
+        type: string
+      - name: songTitle
+        label: Tên bài nhạc nền
+        type: string
+      - name: songArtist
+        label: Nghệ sĩ thể hiện
+        type: string
+      - name: duration
+        label: Thời lượng nhạc (mm:ss)
+        type: string
+        default: "03:30"
+      - name: audioSrc
+        label: Đường dẫn file nhạc (.mp3)
+        type: string
+        description: "Ví dụ: audio/miley-cyrus-flowers.mp3"
+      - name: secretNote
+        label: Lời nhắn trang Hồi kết
+        type: string
+      - name: isStandalone
+        label: Sách độc bản (bật nếu là truyện riêng lẻ)
+        type: boolean
+        default: true
+      - name: color
+        label: Màu bìa sách (Hex)
+        type: string
+        default: "#785338"
+      - name: spineColor
+        label: Màu gáy sách (Hex)
+        type: string
+        default: "#563821"
+      - name: band
+        label: Màu viền nhũ vàng (Hex)
+        type: string
+        default: "#d8be86"
+      - name: label
+        label: Màu chữ trên gáy (Hex)
+        type: string
+        default: "#faecd2"
+      - name: ornament
+        label: Biểu tượng trên bìa / gáy
+        type: string
+        default: "✦"
+      - name: imprintText
+        label: Năm / Dấu ấn gáy sách
+        type: string
+        default: "2026"
+      - name: width
+        label: Độ dày gáy (px)
+        type: number
+        default: 30
+      - name: height
+        label: Chiều cao gáy (px)
+        type: number
+        default: 202
+      - name: body
+        label: Nội dung sách (## Chương • ### Tiêu đề • > Trích dẫn)
+        type: rich-text
+
+  - name: shelf_order
+    label: Danh Sách Sách Hiển Thị Trên Kệ
+    type: file
+    path: data/books/index.json
+    format: json
+    list: true
+    description: "Thêm tên file .md mới vào đây (ví dụ: mua-thu-ha-noi.md) để sách xuất hiện trên kệ."

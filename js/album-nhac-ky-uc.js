@@ -7,39 +7,61 @@ const MASTER_BOOKS = [
   {
     id: "vol-1",
     title: "Tập 1\n Cuốn Sổ Nhạc Ký Ức",
-    author: "Nhiều tác giả • Tiệm Nhỏ sưu tầm",
-    tagAlias: "Chương dạo đồng vàng & hành lang",
+    author: "Chân Lý Vô Tri • Tiệm Nhỏ sưu tầm",
+    songTitle: "Veda Mektubu",
+    songArtist: "Original Soundtrack",
+    tagId: "@TiemNho_ChanLy",
+    tagAlias: "Nghe thì vô tri mà ngẫm lại cũng... đúng phết",
+    duration: "03:45",
+    audioSrc: "audio/veda-mektubu-original-soundtrack.mp3",
+    secretNote: "Sông sâu tĩnh lặng, lương thấp hay cười. Chúc bạn đọc xong vẫn giữ được vẻ điềm tĩnh này.",
     color: "#422817", spineColor: "#2b1a0e", band: "#d8be86", label: "#faecd2",
     ornament: "✦", width: 36, height: 212,
     pages: [
       {
         left: {
-          chapter: "CHƯƠNG I • @ENCOUNTER_001",
-          heading: "Cánh Đồng Lúa Nắng Thu",
-          body: `<p class="page-drop-cap">Chiều hôm ấy, nắng nhuộm vàng cả cánh đồng lúa chín. Gió mây cuồn cuộn thổi qua rặng tre ngà. Tôi đứng ở đầu con đường đê nhỏ, nhắm mắt lại để hít hà cái hương cỏ dại ngái nồng.</p>
-          <div style="margin: 15px 0; border: 3px solid #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.25);">
-            <img src="images/album/draft-4.jpg" style="width: 100%; height: 130px; object-fit: cover;">
-          </div>
-          <p>Ở đằng xa, một bóng người gầy bước đi thong dong trên bờ ruộng. Cậu ấy cầm trên tay một cành hoa dại, bước chân chậm rãi như thể thời gian không bao giờ trôi tiếp.</p>`
+          chapter: "GHI CHÉP I • QUY LUẬT TỰ NHIÊN",
+          heading: "",
+          body: `<div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Sau cơn mưa, thì mọi thứ đều ướt."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Trên đời này, không có gì là nothing."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Muốn đi nhanh thì đi một mình, muốn đi chậm thì đừng đi nhanh."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Đường đời lắm nỗi lo âu, mới sinh thì trẻ sống lâu thì già."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Sông sâu nước chảy đá mòn, hồi xưa còn nhỏ, sau này lớn lên."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Đánh người chạy đi chứ không đứng lại chờ người ta đánh."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Người khôn ăn nói giữa chừng, người dại đang nói nửa chừng thì quên."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Càng lớn càng nhận ra, mình không còn nhỏ nữa."</div>`
         },
         right: {
-          chapter: "CHƯƠNG I • KÝ ỨC VÀNG",
-          heading: "Thoáng Chạm Chiều Hoàng Hôn",
-          body: `<p>Chúng tôi không nói với nhau câu nào. Chỉ là ánh mắt chạm nhau trong vài giây giữa hoàng hôn rực rỡ. Nhưng giai điệu của cánh đồng chiều hôm ấy đã ở lại trong ký ức tôi trọn vẹn từng nhịp thở.</p>
-          <div style="background: rgba(184, 138, 68, 0.1); border-left: 3px solid #b88a44; padding: 10px; margin-top: 10px; font-style: italic; color: #5c3f19;">"Bờ ruộng chiều thu năm ấy, có người đi qua mang theo cả mùi thơm của đồng cỏ dại..."</div>`
+          chapter: "GHI CHÉP II • NHÂN SINH QUAN",
+          heading: "",
+          body: `<div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Muốn có chỗ đứng trong xã hội, thì đừng có ngồi."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Sau cơn mưa trời ơi là trời."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Cuộc tình dù đúng dù sai thì người mang thai luôn là con gái."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Nhớ hồi xưa quá, cái thời 100 triệu năm trước, lúc đó tớ là con khỉ ở trong rừng, chỉ có hú hú khẹc khẹc với biết ăn chuối thôi, mà bây giờ chạy deadline khủng khiếp nè."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Người đàn ông im lặng khi anh ta không nói gì."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Đi qua những ngày mưa mới thấy ướt hơn những ngày nắng."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Sống mà không có ai ghét là cuộc sống bình thường, sống mà ai cũng ghét là sống tầm bậy tầm bạ rồi đó nha."</div>`
         }
       },
       {
         left: {
-          chapter: "CHƯƠNG II • @ENCOUNTER_002",
-          heading: "Ánh Mắt Nơi Hành Lang",
-          body: `<p class="page-drop-cap">Hành lang quán cà phê cũ vào một chiều mưa phùn. Giữa những mảng tường gạch rêu phong, hình ảnh một chàng trai đội chiếc mũ len đỏ nổi bật như một đốm lửa ấm áp.</p>
-          <p>Cậu ấy cầm chiếc máy ảnh cơ 35mm, tỉ mẩn điều chỉnh khẩu độ và góc máy. Khi khung hình xoay về hướng tôi, tiếng 'tách' vang lên thật nhẹ.</p>`
+          chapter: "GHI CHÉP III • TRIẾT HỌC ĐỜI THƯỜNG",
+          heading: "",
+          body: `<div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Nhìn lên thì không bằng ai, nhìn xuống thì thấy chân mình."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Người tính không bằng máy tính."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Họ cười tôi vì tôi không giống họ, tôi cười họ vì nghĩ họ cười tôi."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Tóc đã dài ra, lòng cũng mềm lại, dẫu làm việc có thất bại thì chuyển khoản vẫn thành công."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Cam sành gọt vỏ còn chua, muốn ăn cam ngọt đừng mua cam sành."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Mấy ai bình thường khi điên."</div>`
         },
         right: {
-          chapter: "CHƯƠNG II • HỔ PHÁCH ẤM",
-          heading: "Thước Phim Của Trái Tim",
-          body: `<p>Tôi ngẩng lên, hai ánh mắt vô tình giao nhau qua ống kính. Cậu mỉm cười ngại ngùng rồi vội cúi xuống vặn lại cuộn phim. Bức ảnh ấy tôi chưa bao giờ được xem, nhưng khoảnh khắc ấy đã tự lưu vào thước phim của trái tim.</p>`
+          chapter: "GHI CHÉP IV • CHÂN LÝ TỐI THƯỢNG",
+          heading: "",
+          body: `<div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Một chữ là thầy, nữa chữ là th."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"1 cây làm chẳng nên non, 3 cây chụm lại chính là 3 cây."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Họ hứa cho bạn cả thế giới à? Vậy chúng tôi sẽ sống ở đâu hả?"</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Sông sâu tĩnh lặng, lương thấp hay cười."</div>
+          <div style="background: rgba(184, 138, 68, 0.09); border-left: 3px solid #b88a44; border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 6px 0; font-style: italic; color: #4d331f;">"Chỉ cần bạn vô dụng thì chẳng ai có thể lợi dụng được bạn."</div>`
         }
       }
     ]
@@ -3513,15 +3535,17 @@ function parseMarkdownBook(rawText, fallbackId) {
   return {
     id: meta.id || fallbackId || ('md-book-' + Date.now()),
     isStandalone: meta.isStandalone !== undefined ? Boolean(meta.isStandalone) : true,
-    title: meta.title || 'Cuốn Sổ Ký Ức',
+    title: String(meta.title || 'Cuốn Sổ Ký Ức').replace(/\s*\|\s*/g, '\n '),
     author: meta.author || 'Tiệm Nhỏ Suy Tư',
     songTitle: meta.songTitle || '',
     songArtist: meta.songArtist || '',
     tagId: meta.tagId || '',
+    tagClass: meta.tagClass || '',
     tagAlias: meta.tagAlias || '',
     duration: meta.duration || '03:30',
     audioSrc: meta.audioSrc || '',
     melodyType: meta.melodyType || '',
+    secretNote: meta.secretNote || '',
     color: meta.color || '#785338',
     spineColor: meta.spineColor || '#563821',
     band: meta.band || '#d8be86',
@@ -3553,6 +3577,12 @@ async function loadExternalMarkdownBooks() {
         const fallbackId = fileName.replace(/\.md$/i, '');
         const parsedBook = parseMarkdownBook(rawMd, fallbackId);
         if (!parsedBook.pages || parsedBook.pages.length === 0) continue;
+
+        if (parsedBook.id === 'special-jenny') {
+          Object.assign(SPECIAL_BOOK_JENNY, parsedBook);
+          changed = true;
+          continue;
+        }
 
         const existingIdx = MASTER_BOOKS.findIndex(b => b.id === parsedBook.id);
         if (existingIdx !== -1) {

@@ -1,0 +1,81 @@
+---
+id: vol-1
+isStandalone: false
+title: "Tập 1 | Cuốn Sổ Nhạc Ký Ức"
+author: "Chân Lý Vô Tri • Tiệm Nhỏ sưu tầm"
+songTitle: "Veda Mektubu"
+songArtist: "Original Soundtrack"
+tagId: "@TiemNho_ChanLy"
+tagAlias: "Nghe thì vô tri mà ngẫm lại cũng... đúng phết"
+duration: "03:45"
+audioSrc: audio/veda-mektubu-original-soundtrack.mp3
+secretNote: "Sông sâu tĩnh lặng, lương thấp hay cười. Chúc bạn đọc xong vẫn giữ được vẻ điềm tĩnh này."
+color: "#422817"
+spineColor: "#2b1a0e"
+band: "#d8be86"
+label: "#faecd2"
+ornament: "✦"
+imprintText: "2026"
+width: 36
+height: 212
+---
+
+## GHI CHÉP I • QUY LUẬT TỰ NHIÊN
+
+> "Sau cơn mưa, thì mọi thứ đều ướt."
+
+> "Trên đời này, không có gì là nothing."
+
+> "Muốn đi nhanh thì đi một mình, muốn đi chậm thì đừng đi nhanh."
+
+> "Đường đời lắm nỗi lo âu, mới sinh thì trẻ sống lâu thì già."
+
+> "Sông sâu nước chảy đá mòn, hồi xưa còn nhỏ, sau này lớn lên."
+
+> "Đánh người chạy đi chứ không đứng lại chờ người ta đánh."
+
+> "Người khôn ăn nói giữa chừng, người dại đang nói nửa chừng thì quên."
+
+> "Càng lớn càng nhận ra, mình không còn nhỏ nữa."
+
+## GHI CHÉP II • NHÂN SINH QUAN
+
+> "Muốn có chỗ đứng trong xã hội, thì đừng có ngồi."
+
+> "Sau cơn mưa trời ơi là trời."
+
+> "Cuộc tình dù đúng dù sai thì người mang thai luôn là con gái."
+
+> "Nhớ hồi xưa quá, cái thời 100 triệu năm trước, lúc đó tớ là con khỉ ở trong rừng, chỉ có hú hú khẹc khẹc với biết ăn chuối thôi, mà bây giờ chạy deadline khủng khiếp nè."
+
+> "Người đàn ông im lặng khi anh ta không nói gì."
+
+> "Đi qua những ngày mưa mới thấy ướt hơn những ngày nắng."
+
+> "Sống mà không có ai ghét là cuộc sống bình thường, sống mà ai cũng ghét là sống tầm bậy tầm bạ rồi đó nha."
+
+## GHI CHÉP III • TRIẾT HỌC ĐỜI THƯỜNG
+
+> "Nhìn lên thì không bằng ai, nhìn xuống thì thấy chân mình."
+
+> "Người tính không bằng máy tính."
+
+> "Họ cười tôi vì tôi không giống họ, tôi cười họ vì nghĩ họ cười tôi."
+
+> "Tóc đã dài ra, lòng cũng mềm lại, dẫu làm việc có thất bại thì chuyển khoản vẫn thành công."
+
+> "Cam sành gọt vỏ còn chua, muốn ăn cam ngọt đừng mua cam sành."
+
+> "Mấy ai bình thường khi điên."
+
+## GHI CHÉP IV • CHÂN LÝ TỐI THƯỢNG
+
+> "Một chữ là thầy, nữa chữ là th."
+
+> "1 cây làm chẳng nên non, 3 cây chụm lại chính là 3 cây."
+
+> "Họ hứa cho bạn cả thế giới à? Vậy chúng tôi sẽ sống ở đâu hả?"
+
+> "Sông sâu tĩnh lặng, lương thấp hay cười."
+
+> "Chỉ cần bạn vô dụng thì chẳng ai có thể lợi dụng được bạn."

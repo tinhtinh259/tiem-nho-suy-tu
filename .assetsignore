@@ -2,6 +2,7 @@
 .github
 .gitignore
 .assetsignore
+.pages.yml
 .vscode
 node_modules
 worker.js
