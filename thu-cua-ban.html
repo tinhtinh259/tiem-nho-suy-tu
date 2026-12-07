@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/pages.css">
-  <link rel="stylesheet" href="css/components/love-letters.css">
+  <link rel="stylesheet" href="css/components/love-letters.css?v=20261207a">
   <script src="js/include-header-footer.js"></script>
 </head>
 
@@ -519,6 +519,7 @@
                   </div>
                   <select class="side-select" id="letterTopicSelect">
                     <option value="" hidden>Chọn một chủ đề bạn muốn kể 🌿</option>
+                    <option value="ask">📮 Hỏi Tiệm Nhỏ một điều đang trăn trở</option>
                     <option value="wind">🍃 Viết rồi để gió mang đi (Một cái ôm bằng chữ)</option>
                     <option value="comfort">🌿 Cần một lời vỗ về dịu dàng</option>
                     <option value="cat">🐾 Chia sẻ về một chú mèo</option>
@@ -540,9 +541,17 @@
               </div>
             </div>
             <div class="form-group">
-              <label for="letterBodyText">Nội Dung Bức Thư:</label>
-              <textarea id="letterBodyText" rows="5" placeholder="Hôm nay mình muốn kể rằng..." required></textarea>
+              <label for="senderEmail">Email nhận hồi âm (không bắt buộc):</label>
+              <input type="email" id="senderEmail" placeholder="Ví dụ: ban@email.com — để Tiệm nhắn lại khi có hồi âm">
             </div>
+            <div class="form-group">
+              <label for="letterBodyText">Nội Dung Bức Thư:</label>
+              <textarea id="letterBodyText" rows="5" placeholder="Hôm nay mình muốn kể hoặc hỏi Tiệm rằng..." required></textarea>
+            </div>
+            <label class="mailbox-public-check" for="allowPublicReply">
+              <input type="checkbox" id="allowPublicReply" checked>
+              <span>Cho phép Tiệm đăng ẩn danh câu hỏi & lời hồi âm lên <strong>Hòm Thư Tiệm Nhỏ</strong> bên dưới (giúp những tâm hồn đồng điệu cùng được vỗ về)</span>
+            </label>
 
             <!-- Wax Seal Selector -->
             <div>
@@ -579,6 +588,25 @@
         </div>
       </section>
 
+      <!-- HÒM THƯ TIỆM NHỎ — NHỮNG LÁ THƯ ĐÃ HỒI ÂM (NẠP ĐỘNG TỪ PAGES CMS) -->
+      <section class="tiem-mailbox-section" id="hom-thu-tiem-nho">
+        <div class="mailbox-header">
+          <span class="mailbox-badge">📮 HÒM THƯ TIỆM NHỎ • ĐỌC CHẬM & HỒI ÂM</span>
+          <h2 class="mailbox-title">Những Lá Thư Đã Hồi Âm</h2>
+          <p class="mailbox-subtitle">
+            Mỗi lá thư thả vào khe cửa đều được Tiệm đọc thật kỹ và hồi âm vào một buổi tối bình yên. Nếu bạn từng gửi thư, hãy gõ mã thư (ví dụ <strong>TN-001</strong>) để tìm lại lời nhắn dành riêng cho mình nhé.
+          </p>
+          <div class="mailbox-search-wrap">
+            <span class="mailbox-search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="mailboxSearchInput" class="mailbox-search-input" placeholder="Tìm theo mã thư (VD: TN-001), bút danh hoặc từ khóa...">
+          </div>
+        </div>
+
+        <div class="mailbox-cards-grid" id="mailboxRepliesGrid">
+          <div class="mailbox-empty-state">Đang mở hòm thư bình yên... 🕊️</div>
+        </div>
+      </section>
+
       <!-- LETTER PREVIEW MODAL -->
       <div class="letter-preview-modal" id="letterPreviewModal">
         <div class="preview-card-wrap">
@@ -602,7 +630,7 @@
   <script src="js/header.js"></script>
   <script src="js/global.js"></script>
   <script src="js/email-config.js"></script>
-  <script src="js/love-letters.js"></script>
+  <script src="js/love-letters.js?v=20261207a"></script>
 </body>
 
 </html>

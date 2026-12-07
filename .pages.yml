@@ -110,3 +110,48 @@ content:
     format: json
     list: true
     description: "Thêm tên file .md mới vào đây (ví dụ: mua-thu-ha-noi.md) để sách xuất hiện trên kệ."
+
+  - name: letters
+    label: Hòm Thư Tiệm Nhỏ (Thư Hồi Âm)
+    type: collection
+    path: data/letters
+    exclude:
+      - index.json
+    filename: "{fields.code}.md"
+    view:
+      fields: [code, penName, date]
+    fields:
+      - name: code
+        label: Mã lá thư (VD: TN-002)
+        type: string
+        required: true
+      - name: penName
+        label: Bút danh bạn đọc
+        type: string
+        required: true
+      - name: date
+        label: Ngày hồi âm (dd/mm/yyyy)
+        type: string
+      - name: topic
+        label: Chủ đề
+        type: string
+        default: "Một nỗi niềm giấu kín"
+      - name: seal
+        label: Con dấu
+        type: string
+        default: "🌿 Chiếc Lá"
+      - name: question
+        label: Thư hỏi của bạn đọc (ẩn danh)
+        type: text
+        required: true
+      - name: body
+        label: Lời hồi âm của Chủ Tiệm Nhỏ
+        type: rich-text
+
+  - name: letters_order
+    label: Danh Sách Thư Hồi Âm Hiển Thị
+    type: file
+    path: data/letters/index.json
+    format: json
+    list: true
+    description: "Thêm tên file .md của lá thư vừa trả lời (ví dụ: tn-002.md) lên đầu danh sách để hiện trên web."

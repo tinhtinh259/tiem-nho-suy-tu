@@ -270,27 +270,37 @@ document.addEventListener("DOMContentLoaded", () => {
       const originalBtnText = submitBtn ? submitBtn.innerHTML : "";
 
       const sender = document.getElementById("senderName").value.trim() || "Một Người Ẩn Danh";
-      const receiver = document.getElementById("receiverName").value.trim() || "Bạn";
+      const receiver = document.getElementById("receiverName").value.trim() || "Chủ Tiệm Nhỏ";
+      const senderEmailEl = document.getElementById("senderEmail");
+      const senderEmail = senderEmailEl ? senderEmailEl.value.trim() : "";
+      const allowPublicEl = document.getElementById("allowPublicReply");
+      const allowPublic = allowPublicEl ? allowPublicEl.checked : false;
       const message = document.getElementById("letterBodyText").value.trim();
-      const topicSelect = document.getElementById("letterTopic");
-      const topicText = topicSelect ? topicSelect.options[topicSelect.selectedIndex].text : "Thư tâm tình";
+      const topicSelect = document.getElementById("letterTopicSelect") || document.getElementById("letterTopic");
+      const topicText = (topicSelect && topicSelect.selectedIndex >= 0 && topicSelect.options[topicSelect.selectedIndex].value)
+        ? topicSelect.options[topicSelect.selectedIndex].text
+        : "Thư tâm tình";
+      const letterCode = "TN-" + String(Math.floor(100 + Math.random() * 900));
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = "Đang gửi bức thư đi... 🕊️";
+        submitBtn.innerHTML = "Đang thả thư vào hòm... 🕊️";
       }
 
       try {
         if (typeof sendCaraflowEmail === "function") {
           await sendCaraflowEmail({
-            formType: "Hòm Thư Bình Yên",
+            formType: "Hòm Thư Tiệm Nhỏ",
             senderName: sender,
-            subject: `[HÒM THƯ BÌNH YÊN] Thư từ ${sender} gửi đến ${receiver}`,
+            senderEmail: senderEmail,
+            subject: `[HÒM THƯ TIỆM NHỎ • ${letterCode}] Thư từ ${sender} gửi đến ${receiver}`,
             message: message,
             extraData: {
-              "Mục Đích": "👉 LƯU VÀO HÒM THƯ BÌNH YÊN / ĐỌC TÂM TÌNH",
+              "Mã Lá Thư": letterCode,
+              "Mục Đích": "👉 HÒM THƯ TIỆM NHỎ — ĐỌC & HỒI ÂM",
               "Người Nhận": receiver,
               "Chủ Đề Bức Thư": topicText,
+              "Cho Phép Đăng Ẩn Danh": allowPublic ? "✅ Có — Có thể đăng hồi âm lên Hòm Thư Tiệm Nhỏ" : "🔒 Riêng tư — Chỉ trả lời qua email",
               "Con Dấu Niêm Phong": selectedSeal
             }
           });
@@ -305,6 +315,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       if (sendToast) {
+        sendToast.innerHTML = allowPublic
+          ? `🕊️ Tiệm đã nhận được lá thư của bạn! Mã thư của bạn là <strong>#${letterCode}</strong> — hãy lưu lại để tìm lời hồi âm trong <strong>Hòm Thư Tiệm Nhỏ</strong> bên dưới sau vài ngày nhé. ✨`
+          : `🕊️ Bức thư riêng tư <strong>#${letterCode}</strong> của bạn đã được trao đi bình yên! Nếu bạn có để lại email, Tiệm sẽ hồi âm sớm nhất có thể. 💖`;
         sendToast.style.display = "block";
         sendForm.reset();
         setTimeout(() => {
@@ -346,4 +359,156 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.target === modal) modal.classList.remove("active");
     });
   }
+
+  // ==========================================================================
+  // HÒM THƯ TIỆM NHỎ — NẠP & TÌM KIẾM THƯ HỒI ÂM TỪ PAGES CMS (data/letters/*.md)
+  // ==========================================================================
+  const mailboxGrid = document.getElementById("mailboxRepliesGrid");
+  const mailboxSearch = document.getElementById("mailboxSearchInput");
+
+  function escapeMailboxHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatMailboxReplyMd(raw) {
+    return String(raw || "")
+      .replace(/\r\n/g, "\n")
+      .split(/\n{2,}/)
+      .map(p => p.trim())
+      .filter(Boolean)
+      .map(p => {
+        const safe = escapeMailboxHtml(p)
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*(.+?)\*/g, "<em>$1</em>")
+          .replace(/\n/g, "<br>");
+        return `<p>${safe}</p>`;
+      })
+      .join("");
+  }
+
+  function parseMailboxMarkdown(rawText, fallbackCode) {
+    const text = String(rawText || "").replace(/\r\n/g, "\n").trim();
+    const meta = {};
+    let body = text;
+    const fmMatch = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+    if (fmMatch) {
+      fmMatch[1].split("\n").forEach(line => {
+        const idx = line.indexOf(":");
+        if (idx === -1) return;
+        const key = line.slice(0, idx).trim();
+        let val = line.slice(idx + 1).trim();
+        if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+          val = val.slice(1, -1);
+        }
+        if (key) meta[key] = val;
+      });
+      body = fmMatch[2].trim();
+    }
+    return {
+      code: meta.code || fallbackCode || "TN-001",
+      penName: meta.penName || "Người qua đường",
+      date: meta.date || "",
+      topic: meta.topic || "Tâm sự ẩn danh",
+      seal: meta.seal || "🌿 Chiếc Lá",
+      question: meta.question || "",
+      reply: body
+    };
+  }
+
+  function renderMailboxCards(items) {
+    if (!mailboxGrid) return;
+    if (!items || items.length === 0) {
+      mailboxGrid.innerHTML = `<div class="mailbox-empty-state">Chưa tìm thấy lá thư nào khớp với từ khóa của bạn. Bạn thử tìm mã khác hoặc gửi một lá thư mới cho Tiệm nhé! 🌿</div>`;
+      return;
+    }
+
+    mailboxGrid.innerHTML = items.map(item => `
+      <article class="mailbox-reply-card">
+        <div class="mailbox-card-top">
+          <div class="mailbox-card-badges">
+            <span class="mailbox-code-pill">#${escapeMailboxHtml(item.code)}</span>
+            <span class="mailbox-seal-pill">${escapeMailboxHtml(item.seal)}</span>
+          </div>
+          ${item.date ? `<span class="mailbox-date">${escapeMailboxHtml(item.date)}</span>` : ""}
+        </div>
+        <div class="mailbox-meta-line">
+          <span>Thư của <strong>${escapeMailboxHtml(item.penName)}</strong></span>
+          <span>•</span>
+          <span>${escapeMailboxHtml(item.topic)}</span>
+        </div>
+        <div class="mailbox-question-box">
+          <div class="mailbox-box-label">✉️ Thư gửi vào khe cửa</div>
+          <p>${escapeMailboxHtml(item.question)}</p>
+        </div>
+        <div class="mailbox-answer-box">
+          <div class="mailbox-box-label">🕯️ Hồi âm từ Chủ Tiệm Nhỏ</div>
+          <div class="mailbox-answer-body">${formatMailboxReplyMd(item.reply)}</div>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  async function loadTiemNhoMailbox() {
+    if (!mailboxGrid) return;
+    const fallbackItems = [
+      {
+        code: "TN-001",
+        penName: "Người hay thức khuya",
+        date: "07/12/2026",
+        topic: "Một nỗi niềm giấu kín",
+        seal: "🌙 Ánh Trăng",
+        question: "Chủ tiệm ơi, có khi nào mình cố gắng rất nhiều, sống tử tế với mọi người xung quanh, nhưng tối về vẫn thấy lòng trống rỗng và sợ mình đang bị tụt lại phía sau không? Những lúc như vậy mình nên làm gì ạ?",
+        reply: "Chào bạn, cảm ơn bạn đã ghé qua và thả lá thư đầu tiên vào Hòm Thư Tiệm Nhỏ.\n\nThật ra, cảm giác trống rỗng vào cuối ngày thường không đến từ việc bạn kém cỏi hay tụt lại phía sau đâu. Nó hay đến khi bạn đã dành quá nhiều năng lượng ban ngày để làm vừa lòng thế giới xung quanh, mà quên mất chưa hỏi thăm chính mình một câu tử tế.\n\nĐêm nay, bạn thử cho phép bản thân được **không phải cố gắng thêm gì nữa** trong 30 phút thôi. Pha một ly nước ấm, cất điện thoại ra xa một chút, và viết xuống một điều nhỏ bé nhất hôm nay bạn đã làm được.\n\nNhịp đi của mỗi người vốn không giống nhau. Chỉ cần bạn vẫn đang bước từng bước nhỏ theo cách của riêng mình, bạn không hề bị bỏ lại phía sau đâu."
+      }
+    ];
+
+    if (window.location.protocol === "file:") {
+      renderMailboxCards(fallbackItems);
+      return;
+    }
+
+    let loaded = [];
+    try {
+      const res = await fetch("data/letters/index.json", { cache: "no-cache" });
+      if (res.ok) {
+        const files = await res.json();
+        if (Array.isArray(files)) {
+          for (const fileName of files) {
+            if (!fileName || typeof fileName !== "string") continue;
+            try {
+              const mdRes = await fetch(`data/letters/${fileName}`, { cache: "no-cache" });
+              if (!mdRes.ok) continue;
+              const raw = await mdRes.text();
+              loaded.push(parseMailboxMarkdown(raw, fileName.replace(/\.md$/i, "").toUpperCase()));
+            } catch (e) { }
+          }
+        }
+      }
+    } catch (e) { }
+
+    const allLetters = loaded.length > 0 ? loaded : fallbackItems;
+    renderMailboxCards(allLetters);
+
+    if (mailboxSearch) {
+      mailboxSearch.addEventListener("input", () => {
+        const q = mailboxSearch.value.trim().toLowerCase().replace(/^#/, "");
+        if (!q) {
+          renderMailboxCards(allLetters);
+          return;
+        }
+        const filtered = allLetters.filter(it =>
+          (it.code + " " + it.penName + " " + it.topic + " " + it.question + " " + it.reply)
+            .toLowerCase()
+            .includes(q)
+        );
+        renderMailboxCards(filtered);
+      });
+    }
+  }
+
+  loadTiemNhoMailbox();
 });
