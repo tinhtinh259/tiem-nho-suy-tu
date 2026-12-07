@@ -2137,3 +2137,49 @@ body > .letter.dragging {
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+@media (max-width: 640px) {
+  .send-letter-title {
+    font-size: 25px;
+    line-height: 1.3;
+  }
+
+  .send-letter-subtitle {
+    font-size: 13.5px;
+  }
+
+  .cat .thecat {
+    right: -8px;
+    top: -66px;
+    transform: scale(0.46);
+    -webkit-transform: scale(0.46);
+    transform-origin: right center;
+  }
+
+  .cat .sleep-symbol {
+    right: 62px;
+    top: -40px;
+    font-size: 11px;
+  }
+
+  .cat select.side-select {
+    font-size: 13px;
+    padding: 12px 14px;
+  }
+
+  .form-group input,
+  .form-group select {
+    font-size: 13.5px;
+    padding: 12px 14px;
+  }
+
+  #letterBodyText {
+    font-size: 1rem;
+    padding: 12px 14px;
+  }
+
+  #letterBodyText::placeholder,
+  .form-group input::placeholder {
+    font-size: 12.5px;
+  }
+}
