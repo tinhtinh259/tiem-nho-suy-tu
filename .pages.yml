@@ -112,7 +112,7 @@ content:
       fields: [code, penName, date]
     fields:
       - name: code
-        label: Mã lá thư (VD: TN-002)
+        label: Mã lá thư (VD TN-002)
         type: string
         required: true
       - name: penName
