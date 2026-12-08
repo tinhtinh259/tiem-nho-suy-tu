@@ -15,6 +15,66 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // API nhận thư & lời nhắn từ website (/api/mailbox) -> lưu thẳng vào Cloudflare KV
+    if (url.pathname === "/api/mailbox") {
+      const corsHeaders = {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store"
+      };
+
+      if (request.method !== "POST") {
+        return new Response(JSON.stringify({ ok: false, error: "Method not allowed" }), {
+          status: 405,
+          headers: corsHeaders
+        });
+      }
+
+      if (!env.BOOK_LIKES) {
+        return new Response(JSON.stringify({ ok: false, error: "KV not configured" }), {
+          status: 503,
+          headers: corsHeaders
+        });
+      }
+
+      let payload = {};
+      try {
+        payload = await request.json();
+      } catch (e) {
+        return new Response(JSON.stringify({ ok: false, error: "Invalid JSON" }), {
+          status: 400,
+          headers: corsHeaders
+        });
+      }
+
+      const message = String(payload.message || "").trim();
+      if (!message) {
+        return new Response(JSON.stringify({ ok: false, error: "Empty message" }), {
+          status: 400,
+          headers: corsHeaders
+        });
+      }
+
+      const extra = payload.extraData && typeof payload.extraData === "object" ? payload.extraData : {};
+      const code = String(extra["Mã Lá Thư"] || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+      const key = `inbox:${code || Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+
+      const record = {
+        formType: String(payload.formType || "Tin Nhắn Website").slice(0, 80),
+        senderName: String(payload.senderName || "Ẩn danh").slice(0, 120),
+        senderEmail: String(payload.senderEmail || "").slice(0, 160),
+        subject: String(payload.subject || "").slice(0, 200),
+        message: message.slice(0, 8000),
+        extraData: extra,
+        receivedAt: new Date().toISOString()
+      };
+
+      await env.BOOK_LIKES.put(key, JSON.stringify(record));
+      return new Response(JSON.stringify({ ok: true, id: key }), {
+        status: 200,
+        headers: corsHeaders
+      });
+    }
+
     // API thả tim cho từng quyển sách (/api/likes)
     if (url.pathname === "/api/likes") {
       const corsHeaders = {

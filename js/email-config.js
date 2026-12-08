@@ -59,6 +59,33 @@ async function sendCaraflowEmail({
   payload["Thời Gian Gửi"] = new Date().toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" });
   payload["Nội Dung"] = message;
 
+  // Ưu tiên gửi thẳng về Cloudflare Worker (/api/mailbox) — ổn định 100% trên tiemnhosuytu.com
+  if (window.location.protocol !== "file:") {
+    try {
+      const kvRes = await fetch("/api/mailbox", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          formType,
+          senderName,
+          senderEmail,
+          subject: emailSubject,
+          message,
+          extraData
+        })
+      });
+      if (kvRes.ok) {
+        const kvData = await kvRes.json().catch(() => ({}));
+        if (kvData && kvData.ok) {
+          return {
+            success: true,
+            message: "Thư đã được gửi đi thành công tới Hòm Thư Tiệm Nhỏ! ✨"
+          };
+        }
+      }
+    } catch (e) { }
+  }
+
   try {
     const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`;
 
