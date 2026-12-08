@@ -2,17 +2,17 @@ media:
   - name: album-images
     label: Ảnh Tủ Sách & Bản Thảo
     input: images/album
-    output: images/album
+    output: /images/album
     categories: [image]
   - name: book-images
     label: Ảnh Minh Họa Trong Sách
     input: images/book
-    output: images/book
+    output: /images/book
     categories: [image]
   - name: audio
     label: Nhạc Nền Sách (.mp3)
     input: audio
-    output: audio
+    output: /audio
 
 content:
   - name: books
