@@ -1689,11 +1689,13 @@ body > .letter.dragging {
 
 @media (max-width: 650px) {
   .thu-envelope-guide {
-    top: -45px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 90%;
-    max-width: 320px;
+    top: -42px;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+    transform: none !important;
+    animation: none !important;
   }
 }
 
