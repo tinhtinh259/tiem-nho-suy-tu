@@ -107,9 +107,7 @@ content:
     label: Danh Sách Sách Hiển Thị Trên Kệ
     type: file
     path: data/books/index.json
-    format: json
-    list: true
-    description: "Thêm tên file .md mới vào đây (ví dụ: mua-thu-ha-noi.md) để sách xuất hiện trên kệ."
+    format: code
 
   - name: letters
     label: Hòm Thư Tiệm Nhỏ (Thư Hồi Âm)
@@ -152,6 +150,4 @@ content:
     label: Danh Sách Thư Hồi Âm Hiển Thị
     type: file
     path: data/letters/index.json
-    format: json
-    list: true
-    description: "Thêm tên file .md của lá thư vừa trả lời (ví dụ: tn-002.md) lên đầu danh sách để hiện trên web."
+    format: code
