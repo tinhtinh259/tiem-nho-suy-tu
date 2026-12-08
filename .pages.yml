@@ -31,7 +31,6 @@ content:
         label: Mã sách (ID duy nhất, viết liền không dấu)
         type: string
         required: true
-        description: "Ví dụ: mua-thu-ha-noi (giữ nguyên mã cũ để không mất số tim)"
       - name: title
         label: Tên sách (dùng dấu | để xuống dòng trên bìa)
         type: string
@@ -59,7 +58,6 @@ content:
       - name: audioSrc
         label: Đường dẫn file nhạc (.mp3)
         type: string
-        description: "Ví dụ: audio/miley-cyrus-flowers.mp3"
       - name: secretNote
         label: Lời nhắn trang Hồi kết
         type: string
@@ -103,12 +101,6 @@ content:
         label: Nội dung sách (## Chương • ### Tiêu đề • > Trích dẫn)
         type: rich-text
 
-  - name: shelf_order
-    label: Danh Sách Sách Hiển Thị Trên Kệ
-    type: file
-    path: data/books/index.json
-    format: code
-
   - name: letters
     label: Hòm Thư Tiệm Nhỏ (Thư Hồi Âm)
     type: collection
@@ -145,9 +137,3 @@ content:
       - name: body
         label: Lời hồi âm của Chủ Tiệm Nhỏ
         type: rich-text
-
-  - name: letters_order
-    label: Danh Sách Thư Hồi Âm Hiển Thị
-    type: file
-    path: data/letters/index.json
-    format: code

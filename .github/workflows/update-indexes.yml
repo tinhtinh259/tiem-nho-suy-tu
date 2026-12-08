@@ -1,0 +1,46 @@
+name: Auto Update Content Indexes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/books/*.md"
+      - "data/letters/*.md"
+
+permissions:
+  contents: write
+
+jobs:
+  update-indexes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update data/books/index.json and data/letters/index.json
+        run: |
+          node -e '
+          const fs = require("fs");
+          const path = require("path");
+
+          function syncIndex(dir, exclude, reverse) {
+            const files = fs.readdirSync(dir)
+              .filter(f => f.endsWith(".md") && !exclude.includes(f))
+              .sort();
+            if (reverse) files.reverse();
+            const outPath = path.join(dir, "index.json");
+            const prev = fs.existsSync(outPath) ? fs.readFileSync(outPath, "utf8").trim() : "";
+            const next = JSON.stringify(files, null, 2);
+            if (prev !== next) {
+              fs.writeFileSync(outPath, next + "\n", "utf8");
+              console.log("Updated", outPath);
+            }
+          }
+
+          syncIndex("data/books", ["README.md", "_template.md"], false);
+          syncIndex("data/letters", [], true);
+          '
+      - name: Commit updated indexes if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/books/index.json data/letters/index.json
+          git diff --staged --quiet || (git commit -m "chore(cms): auto-update books and letters index.json" && git push)

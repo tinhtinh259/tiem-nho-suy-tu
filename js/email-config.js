@@ -73,6 +73,13 @@ async function sendCaraflowEmail({
 
     if (response.ok) {
       const data = await response.json().catch(() => ({}));
+      if (data && (data.success === false || data.success === "false")) {
+        console.warn("FormSubmit notice:", data.message || data);
+        return {
+          success: false,
+          message: data.message || "Form chưa được kích hoạt hoặc đang tạm giới hạn."
+        };
+      }
       return {
         success: true,
         message: "Thư đã được gửi đi thành công tới Tiệm! ✨"
