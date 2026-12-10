@@ -1182,10 +1182,11 @@
  } */
 .item_discovery {
     cursor: pointer;
+    filter: brightness(1.08);
 }
 
 .item_discovery:hover {
-    filter: brightness(1.08);
+    /* filter: brightness(1.08); */
 }
 
 .item_discovery:hover::after {
@@ -1232,17 +1233,35 @@
         0 0 14px rgba(255, 215, 0, 0.5),
         inset 0 1px 1px rgba(255, 255, 255, 0.3);
 
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 6px rgba(255, 255, 255, 0.4);
-    letter-spacing: 0.3px;
+    /* text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 6px rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.3px; */
 }
 
 #cursorSparkle::before {
-    content: "✨";
+    /* content: "✨";
     font-size: 14px;
     display: inline-block;
-    animation: cursorSparklePulse 1.2s ease-in-out infinite alternate;
+    animation: cursorSparklePulse 1.2s ease-in-out infinite alternate; */
 }
-
+/* Style 1: Nhẹ nhàng đồng bộ */
+#cursorSparkle.found-badge--soft {
+        display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: #fff7f5;
+    border: 1.5px solid #eb9aa6;
+    color: #7d3b46;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(217, 107, 123, 0.16);
+}
+  .sparkle-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
 @keyframes cursorSparklePulse {
     0% {
         transform: scale(0.85) rotate(-10deg);
