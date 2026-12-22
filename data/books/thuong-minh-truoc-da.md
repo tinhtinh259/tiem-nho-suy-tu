@@ -1,15 +1,14 @@
 ---
 id: single-2
-isStandalone: true
 title: Thương Mình Trước Đã
 author: TN
+tagAlias: Giữa hai lần thương là ba năm học cách đứng vững
+tagId: "@TN_ThuongMinh"
 songTitle: Flowers
 songArtist: Miley Cyrus
-tagId: "@TN_ThuongMinh"
-tagAlias: Giữa hai lần thương là ba năm học cách đứng vững
-duration: "03:20"
+duration: 03:20
 audioSrc: audio/miley-cyrus-flowers.mp3
-melodyType: flowers
+isStandalone: true
 color: "#785338"
 spineColor: "#563821"
 band: "#d8be86"
@@ -19,8 +18,8 @@ imprintText: "2026"
 width: 30
 height: 202
 ---
-
 ## LỜI MỞ ĐẦU
+
 ### Thương Mình Trước Đã
 
 Có những buổi chiều, tôi ngồi một mình và chợt nhớ lại những người từng đi qua đời mình. Tôi đã yêu hai lần. Một người khiến tôi khóc rất nhiều, và một người khiến tôi nhận ra mình đã không còn khóc nữa.
@@ -30,6 +29,7 @@ Giữa hai lần thương ấy là gần ba năm. Ba năm không dài, nhưng c�
 > Tôi viết những dòng này như một cách nhìn lại quãng đường đã đi. Nếu bạn đang ở đâu đó, đang buồn vì một người chưa biết trân trọng mình, thì mong câu chuyện nhỏ này như một lời thủ thỉ dịu dàng: rồi mọi chuyện sẽ ổn thôi.
 
 ## CHƯƠNG 1 • MÙA ĐÔNG NĂM ẤY
+
 ### Tháng 12 Năm 2023
 
 Tháng 12 năm 2023, trời đã bắt đầu se lạnh. Tôi vừa rời giảng đường, bỡ ngỡ bước vào công ty của anh với tư cách một thực tập sinh. Anh là chủ một công ty công nghệ và giải trí, còn tôi khi ấy chỉ là một cô gái chưa biết mình muốn gì, và cũng chưa dám tin mình xứng đáng với điều gì.
@@ -42,10 +42,11 @@ Chúng tôi nhìn cuộc sống theo những cách rất khác nhau. Từ nhữn
 
 Bây giờ nhìn lại, tôi không trách anh nữa. Tôi hiểu rằng những nghi ngờ ngày ấy của mình đã khiến anh mệt mỏi. Khi ta chưa tin mình đáng được yêu, đôi khi ta vô tình đẩy người thương mình ra xa lúc nào không hay.
 
->> *Có lẽ đó là điều đầu tiên tôi học được: khoảng trống bên trong mình, chỉ có mình mới lấp đầy được.*
+> > *Có lẽ đó là điều đầu tiên tôi học được: khoảng trống bên trong mình, chỉ có mình mới lấp đầy được.*
 
 ## CHƯƠNG 2 • TRÁI TIM ĐÓNG BĂNG
-### Bức Tường & Người Đến Sau
+
+### Bức Tường &amp; Người Đến Sau
 
 Sau mối tình đầu, tôi cứ ngỡ trái tim mình đã khẽ khàng khép lại. Tôi dựng quanh mình một bức tường, không cao lắm, nhưng đủ để tự nhủ rằng sẽ chẳng để ai bước vào nữa.
 
@@ -54,6 +55,7 @@ Rồi tháng 10 năm 2026 đến. Ngày đầu tiên nhận việc ở công ty 
 Em bắt đầu thả thính, bằng những câu nói đùa, những ánh nhìn, những quan tâm nho nhỏ. Tôi vẫn bình thản như không. Có lẽ vì tôi đã quen với những lời ngọt ngào đến rồi đi, và hiểu rằng thính thì nhiều, nhưng chân thành thì đâu dễ gặp.
 
 ## CHƯƠNG 3 • LẴNG HOA NGÀY 20/10
+
 ### Khi Lớp Băng Khẽ Tan
 
 Bức tường ấy đã lặng lẽ sụp xuống vào một ngày rất đỗi bình thường.
@@ -67,6 +69,7 @@ Chẳng biết là tình cờ hay em đã khẽ sắp xếp, người cầm lẵ
 Từ hôm ấy, mỗi ngày em lại có thêm một điều nho nhỏ khiến tôi thích em hơn một chút. Tôi chẳng nói với ai, cũng chẳng dám thừa nhận với chính mình. Nhưng tôi biết, lớp băng trong tim mình đang chậm rãi tan ra.
 
 ## CHƯƠNG 4 • NHỮNG CÂU HỎI CHƯA CÓ LỜI GIẢI
+
 ### Khi Tim Khẽ Nhói Lên
 
 Có lẽ phải đến khi tim mình khẽ nhói lên, tôi mới biết mình đã thích em nhiều hơn mình tưởng.
@@ -80,6 +83,7 @@ Mấy ngày sau, đồng nghiệp trêu chọc tôi bằng những câu nói vu 
 Rồi em lại quan tâm tôi như mọi khi. Ánh mắt em nhìn tôi vẫn dịu dàng, như thể trong lòng em chỉ có một mình tôi. Và tôi, như bao cô gái đang thích một người, lại mềm lòng và nguôi ngoai.
 
 ## CHƯƠNG 4 • DƯ ÂM
+
 ### Quãng Đường Về Không Lời
 
 Một buổi chiều tan làm, chị đồng nghiệp vẫn hay chở tôi về lại có việc phải đi sớm. Lần đầu tiên, em đưa tôi về. Cả công ty rộn ràng như có chuyện vui. Ai cũng biết hai đứa thích thầm nhau, chỉ là chẳng ai đủ can đảm nói ra trước.
@@ -88,9 +92,10 @@ Tôi đã rất bất ngờ khi thấy em gạt sẵn chỗ để chân cho tôi
 
 Suốt quãng đường, chúng tôi không nói với nhau câu nào. Em không còn hoạt bát như lúc ở văn phòng, và tôi cảm nhận được em đang căng thẳng, có chút hồi hộp.
 
->> *Gió chiều thổi nhẹ qua. Hai người lặng im, mà lòng tôi bình yên đến lạ, suốt quãng đường về.*
+> > *Gió chiều thổi nhẹ qua. Hai người lặng im, mà lòng tôi bình yên đến lạ, suốt quãng đường về.*
 
 ## CHƯƠNG 5 • CÂU TRẢ LỜI
+
 ### Không Còn Khóc Nữa
 
 Tôi đã nghĩ chuyện của hai đứa sẽ sang một trang mới. Nhưng cuộc đời đôi khi lại có những ngã rẽ mình không ngờ tới.
@@ -106,6 +111,7 @@ Lạ thay, tôi không khóc. Tôi chỉ nhẹ nhàng nghĩ, có lẽ người n
 Cô gái của ba năm trước hẳn sẽ khóc, sẽ tự hỏi mình đã thiếu sót điều gì. Còn tôi của bây giờ đã hiểu rằng, một người không chọn mình không có nghĩa là mình chưa đủ tốt. Chỉ là họ không phải người dành cho mình mà thôi.
 
 ## LỜI KẾT • NGẨNG ĐẦU LÊN
+
 ### Chiếc Vương Miện Vẫn Ở Đó
 
 Một hôm, tôi tình cờ đọc được một câu nói khiến mình bật cười:
@@ -118,6 +124,6 @@ Nhìn lại hai mối tình, tôi thấy mình đã lớn lên từng chút mộ
 
 Tôi không còn giận ai, cũng chẳng còn tiếc nuối điều gì. Tôi biết ơn cả hai người, vì đã dạy tôi cách độc lập và cách thương lấy chính mình. Giờ đây, ai thương tôi, tôi trân trọng. Ai không thương, tôi cũng mỉm cười cho qua, vì tôi đã thôi mong đợi.
 
-Và chiếc vương miện, hóa ra vẫn nằm yên trên đầu tôi từ trước đến giờ. Chỉ là đến bây giờ, tôi mới nhận ra nó thôi.
+Và chiếc vương miện, hóa ra vẫn nằm yên trên đầu tôi từ trước đến giờ. Chỉ là đến bây giờ, tôi mới nhận ra nó.
 
 — TN —
