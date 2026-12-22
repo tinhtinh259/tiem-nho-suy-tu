@@ -74,6 +74,8 @@ Mình cũng không biết mình đang là kẻ cứng đầu hay là kẻ đáng
 
 — J • Mùa thu 2026 —
 
+## COLOUR ME IN • DAMIEN RICE
+
 Gần đây, mình hay bâng quơ nhìn ra bên ngoài, hít một hơi thật sâu. Rồi nước mặt chực trào 1 chút, xúc động 1 chút.
 
 Không phải gì đặc biệt quá, chỉ là hôm đó mình nhớ anh rất nhiều. 
