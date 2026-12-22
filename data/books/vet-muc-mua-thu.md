@@ -60,7 +60,7 @@ Vòng lặp của mình lại đến rồi, mình sẽ vẫn thích anh ấy, ch
 
 *"Có những người bước vào đời ta, dịu dàng gỡ từng lớp phòng bị..."*
 
-## COLOUR ME IN • DAMIEN RICE
+## I Don’t Want To Change You • DAMIEN RICE
 
 ### Tô Điểm Sắc Màu Cuộc Đời Em
 
@@ -74,7 +74,7 @@ Mình cũng không biết mình đang là kẻ cứng đầu hay là kẻ đáng
 
 — J • Mùa thu 2026 —
 
-## COLOUR ME IN • DAMIEN RICE
+## I Don’t Want To Change You • DAMIEN RICE
 
 Gần đây, mình hay bâng quơ nhìn ra bên ngoài, hít một hơi thật sâu. Rồi nước mặt chực trào 1 chút, xúc động 1 chút.
 
