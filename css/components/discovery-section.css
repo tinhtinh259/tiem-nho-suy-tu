@@ -1106,7 +1106,7 @@
     position: absolute;
     bottom: 70px;
     left: 9%;
-    z-index: 0;
+    z-index: 2;
 }
 
 .foliage_7 img {
@@ -1125,6 +1125,12 @@
     z-index: 1;
     /* transform: scale(0.4); */
     transform-origin: bottom;
+}
+.foliage_9{
+    position: absolute;
+    z-index: 4;
+    right: 220px;
+    bottom: 30px;
 }
 
 /* Drifting Butterflies */
@@ -1405,5 +1411,16 @@
 @media screen and (max-width: 600px) {
     :root {
         --scale-pic_seasons: 0.7;
+    }
+    .foliage_9{   
+        right: 26%;
+        bottom: 20px;
+    }
+}
+@media screen and (max-width: 491px) {
+  .foliage_1 {
+        transform: scale(0.25);
+        right: -225px;
+        bottom: -22px
     }
 }
