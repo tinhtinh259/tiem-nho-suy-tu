@@ -1,6 +1,6 @@
 ---
 id: special-jenny
-title: Vệt Mực Mùa Thu
+title: Vệt Mực Màu Thu
 author: J
 tagAlias: Mùa thu 2026 • Gửi anh, một kẻ đơn độc
 tagId: "@J_Autumn"
