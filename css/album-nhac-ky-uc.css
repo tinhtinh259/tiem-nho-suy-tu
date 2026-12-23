@@ -798,8 +798,8 @@ body.album-page {
 .shelf-decor-group {
   display: flex;
   align-items: flex-end;
-  gap: 20px;
-  padding-bottom: 2px;
+  gap: 0;
+  padding-bottom:0;
 }
 
 /* Decor Items on Shelf */
