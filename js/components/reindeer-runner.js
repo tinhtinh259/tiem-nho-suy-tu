@@ -326,38 +326,43 @@
       runner.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0) scaleX(${dir})`;
       bubble.style.transform = `translateX(-50%) scaleX(${dir})`;
 
-      // Cập nhật Santa bay vòng quanh .landing_right + tẹt lửa đuôi xe
+      // Cập nhật Santa bay vòng tròn ôm sát quanh .landing_right + đuôi sao lửa giống Fahlo
       if (landingRight) {
-        santaAngle += dt * 1.15;
+        santaAngle += dt * 0.72;
         const rw = landingRight.clientWidth || 320;
         const rh = landingRight.clientHeight || 320;
         const sw = santaEl.offsetWidth || 112;
         const sh = santaEl.offsetHeight || 64;
-        const rx = Math.max(80, rw * 0.44);
-        const ry = Math.max(60, rh * 0.38);
+        const rx = Math.max(115, rw * 0.50);
+        const ry = Math.max(115, rh * 0.50);
         const cx = rw * 0.5 - sw * 0.5;
-        const cy = rh * 0.48 - sh * 0.5;
+        const cy = rh * 0.5 - sh * 0.5;
         const sx = cx + Math.cos(santaAngle) * rx;
         const sy = cy + Math.sin(santaAngle) * ry;
-        const vx = -Math.sin(santaAngle) * rx;
-        const vy = Math.cos(santaAngle) * ry;
-        const flip = vx >= 0 ? 1 : -1;
-        const tilt = Math.atan2(vy, Math.abs(vx)) * (180 / Math.PI) * 0.45;
-        santaEl.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) scaleX(${flip}) rotate(${tilt.toFixed(1)}deg)`;
+        const tangentDeg = (santaAngle * 180) / Math.PI + 90;
+        santaEl.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) rotate(${tangentDeg.toFixed(1)}deg)`;
 
         sparkTimer += dt;
-        if (sparkTimer >= 0.045) {
+        if (sparkTimer >= 0.028) {
           sparkTimer = 0;
-          const spark = document.createElement("span");
-          spark.className = "tn-santa-spark";
-          const tailX = sx + (flip === 1 ? 8 : sw - 12);
-          const tailY = sy + sh * 0.62 + (Math.random() * 8 - 4);
-          spark.style.left = tailX.toFixed(1) + "px";
-          spark.style.top = tailY.toFixed(1) + "px";
-          spark.style.setProperty("--sx", `${(-flip * (14 + Math.random() * 18)).toFixed(0)}px`);
-          spark.style.setProperty("--sy", `${(Math.random() * 16 - 8).toFixed(0)}px`);
-          landingRight.appendChild(spark);
-          setTimeout(() => spark.remove(), 560);
+          const rad = (tangentDeg * Math.PI) / 180;
+          const backX = -Math.cos(rad);
+          const backY = -Math.sin(rad);
+          for (let i = 0; i < 2; i++) {
+            const spark = document.createElement("span");
+            spark.className = "tn-santa-spark";
+            const size = 3 + Math.random() * 4;
+            spark.style.width = size + "px";
+            spark.style.height = size + "px";
+            const tailX = sx + sw * 0.5 + backX * 42 + (Math.random() * 8 - 4);
+            const tailY = sy + sh * 0.5 + backY * 42 + (Math.random() * 8 - 4);
+            spark.style.left = tailX.toFixed(1) + "px";
+            spark.style.top = tailY.toFixed(1) + "px";
+            spark.style.setProperty("--sx", `${(backX * (16 + Math.random() * 18) + (Math.random() * 10 - 5)).toFixed(0)}px`);
+            spark.style.setProperty("--sy", `${(backY * (16 + Math.random() * 18) + (Math.random() * 10 - 5)).toFixed(0)}px`);
+            landingRight.appendChild(spark);
+            setTimeout(() => spark.remove(), 560);
+          }
         }
       } else {
         santaProgress = (santaProgress + dt * 0.085) % 1;
