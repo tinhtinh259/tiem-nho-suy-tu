@@ -54,7 +54,29 @@
         pointer-events: none;
         z-index: 9979;
         will-change: transform;
-        opacity: 0.92;
+        opacity: 0.95;
+      }
+
+      .tn-santa-arc.in-landing {
+        position: absolute;
+        z-index: 30;
+      }
+
+      .tn-santa-spark {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 29;
+        background: radial-gradient(circle, #fff6b3 0%, #ff9800 55%, #ff3d00 100%);
+        box-shadow: 0 0 8px rgba(255, 145, 0, 0.9), 0 0 14px rgba(255, 61, 0, 0.6);
+        animation: tnSparkFade 0.55s ease-out forwards;
+      }
+
+      @keyframes tnSparkFade {
+        0% { opacity: 1; transform: translate(0, 0) scale(1); }
+        100% { opacity: 0; transform: translate(var(--sx, -18px), var(--sy, 8px)) scale(0.15); }
       }
 
       .tn-santa-arc img {
@@ -233,15 +255,25 @@
     stage.appendChild(runner);
     document.body.appendChild(stage);
 
-    // Santa bay theo vòng cung trên bầu trời
+    // Santa bay vòng vòng quanh .landing_right (hoặc bay vòng cung nếu trang không có .landing_right)
+    const landingRight = document.querySelector(".landing_section .landing_right") || document.querySelector(".landing_right");
     const santaEl = document.createElement("div");
-    santaEl.className = "tn-santa-arc";
-    santaEl.innerHTML = `<img src="/images/svg/mission-map-advent-santa.svg" alt="Ông già Noel bay vòng cung" draggable="false" onerror="this.src='images/svg/mission-map-advent-santa.svg'">`;
-    document.body.appendChild(santaEl);
+    santaEl.className = "tn-santa-arc" + (landingRight ? " in-landing" : "");
+    santaEl.innerHTML = `<img src="/images/svg/mission-map-advent-santa.svg" alt="Ông già Noel bay vòng quanh" draggable="false" onerror="this.src='images/svg/mission-map-advent-santa.svg'">`;
+    if (landingRight) {
+      if (getComputedStyle(landingRight).position === "static") {
+        landingRight.style.position = "relative";
+      }
+      landingRight.appendChild(santaEl);
+    } else {
+      document.body.appendChild(santaEl);
+    }
 
     let x = -90;
     let dir = 1; // 1 = phải, -1 = trái
     let santaProgress = 0;
+    let santaAngle = 0;
+    let sparkTimer = 0;
     let lastTime = performance.now();
     let trailTimer = 0;
     let bubbleTimer = null;
@@ -294,16 +326,50 @@
       runner.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0) scaleX(${dir})`;
       bubble.style.transform = `translateX(-50%) scaleX(${dir})`;
 
-      // Cập nhật Santa bay theo vòng cung parabol
-      santaProgress = (santaProgress + dt * 0.085) % 1;
-      const vw = window.innerWidth;
-      const sx = -130 + santaProgress * (vw + 260);
-      const baseTop = vw <= 640 ? 96 : 118;
-      const arcHeight = vw <= 640 ? 48 : 78;
-      const norm = santaProgress * 2 - 1; // -1 .. 1
-      const sy = baseTop - arcHeight * (1 - norm * norm);
-      const tilt = norm * 14;
-      santaEl.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg)`;
+      // Cập nhật Santa bay vòng quanh .landing_right + tẹt lửa đuôi xe
+      if (landingRight) {
+        santaAngle += dt * 1.15;
+        const rw = landingRight.clientWidth || 320;
+        const rh = landingRight.clientHeight || 320;
+        const sw = santaEl.offsetWidth || 112;
+        const sh = santaEl.offsetHeight || 64;
+        const rx = Math.max(80, rw * 0.44);
+        const ry = Math.max(60, rh * 0.38);
+        const cx = rw * 0.5 - sw * 0.5;
+        const cy = rh * 0.48 - sh * 0.5;
+        const sx = cx + Math.cos(santaAngle) * rx;
+        const sy = cy + Math.sin(santaAngle) * ry;
+        const vx = -Math.sin(santaAngle) * rx;
+        const vy = Math.cos(santaAngle) * ry;
+        const flip = vx >= 0 ? 1 : -1;
+        const tilt = Math.atan2(vy, Math.abs(vx)) * (180 / Math.PI) * 0.45;
+        santaEl.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) scaleX(${flip}) rotate(${tilt.toFixed(1)}deg)`;
+
+        sparkTimer += dt;
+        if (sparkTimer >= 0.045) {
+          sparkTimer = 0;
+          const spark = document.createElement("span");
+          spark.className = "tn-santa-spark";
+          const tailX = sx + (flip === 1 ? 8 : sw - 12);
+          const tailY = sy + sh * 0.62 + (Math.random() * 8 - 4);
+          spark.style.left = tailX.toFixed(1) + "px";
+          spark.style.top = tailY.toFixed(1) + "px";
+          spark.style.setProperty("--sx", `${(-flip * (14 + Math.random() * 18)).toFixed(0)}px`);
+          spark.style.setProperty("--sy", `${(Math.random() * 16 - 8).toFixed(0)}px`);
+          landingRight.appendChild(spark);
+          setTimeout(() => spark.remove(), 560);
+        }
+      } else {
+        santaProgress = (santaProgress + dt * 0.085) % 1;
+        const vw = window.innerWidth;
+        const sx = -130 + santaProgress * (vw + 260);
+        const baseTop = vw <= 640 ? 96 : 118;
+        const arcHeight = vw <= 640 ? 48 : 78;
+        const norm = santaProgress * 2 - 1;
+        const sy = baseTop - arcHeight * (1 - norm * norm);
+        const tilt = norm * 14;
+        santaEl.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg)`;
+      }
 
       trailTimer += dt;
       if (trailTimer >= 0.24) {
