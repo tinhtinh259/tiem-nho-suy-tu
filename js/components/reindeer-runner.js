@@ -230,6 +230,37 @@
     `;
   }
 
+  function createSantaSleighSVG() {
+    return `
+      <svg viewBox="0 0 128 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 10px rgba(40,22,10,0.22));" aria-hidden="true">
+        <!-- Runner blade -->
+        <path d="M12 52 Q36 56 56 48 Q62 45 64 41" stroke="#d8be86" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M22 44 L22 52 M42 44 L42 51" stroke="#d8be86" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Cozy Sleigh Body -->
+        <path d="M12 31 C14 45, 28 47, 50 45 L56 35 C44 35, 36 39, 26 32 Z" fill="#8c2323" stroke="#d8be86" stroke-width="1.6"/>
+        <!-- Gift box in sleigh -->
+        <rect x="20" y="25" width="11" height="10" rx="2" fill="#e9c46a"/>
+        <path d="M25.5 25 V35 M20 30 H31" stroke="#b52b2b" stroke-width="1.8"/>
+        <!-- Cozy Santa / Traveler -->
+        <circle cx="38" cy="24" r="5.5" fill="#fde2c4"/>
+        <path d="M32 21 C34 14, 42 14, 44 21 Z" fill="#b52b2b"/>
+        <circle cx="44" cy="18" r="2.2" fill="#fffaf0"/>
+        <path d="M32 29 Q38 37 45 31" fill="#b52b2b"/>
+        <!-- Reins -->
+        <path d="M46 31 Q66 34 86 27" stroke="#d8be86" stroke-width="1.3" stroke-dasharray="2 2"/>
+        <!-- Lead Reindeer -->
+        <g transform="translate(76, 14)">
+          <path d="M8 22 L3 35 M12 22 L10 36 M24 22 L29 34 M27 21 L34 33" stroke="#75471f" stroke-width="2.8" stroke-linecap="round"/>
+          <ellipse cx="17" cy="19" rx="11" ry="6.5" fill="#8b5a2b"/>
+          <path d="M24 16 L29 8 L34 10 L29 19 Z" fill="#8b5a2b"/>
+          <ellipse cx="33" cy="9" rx="6" ry="4.5" fill="#9c6734"/>
+          <path d="M30 5 C29 1, 26 0, 24 -1 M31 5 C33 1, 36 0, 38 -1" stroke="#d8be86" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="39" cy="10" r="2.2" fill="#e63946"/>
+        </g>
+      </svg>
+    `;
+  }
+
   function initReindeerRunner() {
     if (document.querySelector(".tn-reindeer-stage")) return;
     injectStyles();
@@ -259,7 +290,7 @@
     const landingRight = document.querySelector(".kv-stage-wrap") || document.querySelector(".landing_section .landing_right") || document.querySelector(".landing_right");
     const santaEl = document.createElement("div");
     santaEl.className = "tn-santa-arc" + (landingRight ? " in-landing" : "");
-    santaEl.innerHTML = `<img src="/images/svg/mission-map-advent-santa.svg" alt="Ông già Noel bay vòng quanh" draggable="false" onerror="this.src='images/svg/mission-map-advent-santa.svg'">`;
+    santaEl.innerHTML = createSantaSleighSVG();
     if (landingRight) {
       if (getComputedStyle(landingRight).position === "static") {
         landingRight.style.position = "relative";
