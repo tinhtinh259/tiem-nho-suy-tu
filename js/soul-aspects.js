@@ -21,9 +21,12 @@ const petsData = {
     subheading: "Lười biếng, ấm áp và luôn bên tớ những lúc chênh vênh",
     paragraphs: [
       "Chú mèo cam này là người bạn bốn chân gắn liền với những buổi trưa tĩnh lặng. Chú có bộ lông màu cam ấm áp, chiếc đuôi cuộn tròn và biệt tài ngủ say sưa bất kể trời đất.",
-      "Mỗi khi tớ ngồi một mình làm việc hay có tâm sự, chú lại lững thững bước đến, dụi đầu vào chân rồi nằm kẹp bên cạnh, thỉnh thoảng hé mở mắt ngước nhìn như muốn bảo: 'Đừng lo, có tớ ở đây bên bạn rồi nè!'."
+      "Mèo cam rất thích ăn vặt, đặc biệt là kẹo dẻo và bánh quy hình con cá.",
+      "Mỗi khi tớ ngồi một mình làm việc hay có tâm sự, chú lại lững thững bước đến, dụi đầu vào chân rồi nằm kẹp bên cạnh, thỉnh thoảng hé mở mắt ngước nhìn như muốn bảo: 'Đừng lo, có tớ ở đây bên bạn rồi nè!'.",
+      "Thích nhất là khi sắp tới tết, trời đất siêu lạnh, tớ chỉ cần nhấc chú lên ôm vào lòng, cảm nhận hơi ấm mềm mại tỏa ra từ bộ lông dày. Những lúc như thế, mọi ưu phiền dường như tan biến, chỉ còn lại sự bình yên lạ kỳ.",
+      "Mèo cam rất thích trốn trong bếp lò, có đầy ấp tro ấm từ đêm qua, sáng nào chú cũng xuất hiện với dáng vẻ lấm lem trên người - rất đáng yêu."
     ],
-    quote: "“Một chú mèo cam ấm áp như một vệt nắng chiều sưởi dịu lòng người.”",
+    quote: "“Một chú mèo cam ấm áp như một vệt nắng chiều sưởi dịu lòng tớ.”",
     sleepImg: "images/about/cosmic_cat.png",
     awakeImg: "images/about/cosmic_cat_awake.png",
     defaultBubble: "meoww.. zzz 🐾",
@@ -48,7 +51,7 @@ const petsData = {
     heading: "Bé Mèo Mướp: Chiến thần nghịch ngợm đáng yêu",
     subheading: "Nhanh nhẹn, tinh nghịch nhưng cực kỳ nũng nịu khi được nựng cằm",
     paragraphs: [
-      "Chú mèo mướp vằn này là 'cây hài' trong nhà. Chú có những đường vằn màu tro xám dũng mãnh như một chú hổ con, đôi tai vểnh lên nghe ngóng và đôi mắt to tròn sáng quắc.",
+      "Chú mèo mướp vằn này là 'cây hài' trong nhà. Chú là sự tiếp nối của mèo cam, sau khi mèo cam mất phải trải qua một khoảng thời gian rất dài, gia đình mình mời nhận nuôi một chú mèo khác, lúc đầu mình ghét chú mèo mướp lắm, vì cái bóng của mèo cam quá lớn, tình yêu của mình và chị em mình dành cho mèo cam quá lớn. Nên chú mèo mướp bị hất hủi rất nhiều. Chú có những đường vằn màu tro xám dũng mãnh như một chú hổ con, đôi tai vểnh lên nghe ngóng và đôi mắt to tròn sáng quắc.",
       "Chú thích nhất là rình bắt những chiếc lá vàng bay trước sân, leo trèo thoăn thoắt lên mọi góc bàn. Nhưng cứ hễ được vuốt ve gãi cằm là chú lại nhắm tịt mắt, phát ra tiếng rừ rừ giòn tan hạnh phúc."
     ],
     quote: "“Sự hiếu động vô tư của chú nhắc tớ luôn giữ lấy niềm vui trẻ thơ giữa cuộc sống người lớn.”",
