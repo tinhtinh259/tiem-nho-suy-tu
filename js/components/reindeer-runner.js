@@ -286,8 +286,8 @@
     stage.appendChild(runner);
     document.body.appendChild(stage);
 
-    // Santa bay vòng tròn quanh .vinyl-orbit-stage, .kv-stage-wrap hoặc .landing_right (hoặc bay vòng cung nếu trang không có)
-    const landingRight = document.querySelector(".vinyl-orbit-stage") || document.querySelector(".kv-stage-wrap") || document.querySelector(".landing_section .landing_right") || document.querySelector(".landing_right");
+    // Santa bay vòng tròn quanh đĩa than chính (.hero-disc.is-active), .kv-stage-wrap hoặc .landing_right
+    const landingRight = document.querySelector(".hero-disc.is-active") || document.querySelector(".kv-stage-wrap") || document.querySelector(".landing_section .landing_right") || document.querySelector(".landing_right");
     const santaEl = document.createElement("div");
     santaEl.className = "tn-santa-arc" + (landingRight ? " in-landing" : "");
     santaEl.innerHTML = createSantaSleighSVG();
