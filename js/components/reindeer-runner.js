@@ -255,8 +255,8 @@
     stage.appendChild(runner);
     document.body.appendChild(stage);
 
-    // Santa bay vòng vòng quanh .landing_right (hoặc bay vòng cung nếu trang không có .landing_right)
-    const landingRight = document.querySelector(".landing_section .landing_right") || document.querySelector(".landing_right");
+    // Santa bay vòng tròn quanh .kv-stage-wrap hoặc .landing_right (hoặc bay vòng cung nếu trang không có)
+    const landingRight = document.querySelector(".kv-stage-wrap") || document.querySelector(".landing_section .landing_right") || document.querySelector(".landing_right");
     const santaEl = document.createElement("div");
     santaEl.className = "tn-santa-arc" + (landingRight ? " in-landing" : "");
     santaEl.innerHTML = `<img src="/images/svg/mission-map-advent-santa.svg" alt="Ông già Noel bay vòng quanh" draggable="false" onerror="this.src='images/svg/mission-map-advent-santa.svg'">`;
