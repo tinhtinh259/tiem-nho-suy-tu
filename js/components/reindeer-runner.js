@@ -36,8 +36,8 @@
         position: absolute;
         bottom: 4px;
         left: 0;
-        width: 78px;
-        height: 64px;
+        width: 116px;
+        height: 66px;
         pointer-events: auto;
         cursor: pointer;
         will-change: transform;
@@ -70,6 +70,7 @@
       .tn-reindeer-svg {
         width: 100%;
         height: 100%;
+        object-fit: contain;
         overflow: visible;
         filter: drop-shadow(0 4px 8px rgba(40, 22, 10, 0.22));
       }
@@ -140,7 +141,7 @@
           bottom: 4px;
         }
         .tn-reindeer-runner {
-          width: 62px;
+          width: 88px;
           height: 50px;
         }
         .tn-reindeer-bubble {
@@ -157,42 +158,7 @@
   }
 
   function createReindeerSVG() {
-    return `
-      <svg class="tn-reindeer-svg" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <!-- Back legs -->
-        <g class="tn-leg-back">
-          <path d="M23 39 L16 55" stroke="#6e421f" stroke-width="4" stroke-linecap="round"/>
-          <path d="M27 39 L23 56" stroke="#8b5a2b" stroke-width="4" stroke-linecap="round"/>
-        </g>
-        <!-- Tail -->
-        <ellipse cx="15" cy="31" rx="4" ry="3" fill="#f7ebd9"/>
-        <!-- Body -->
-        <ellipse cx="34" cy="34" rx="18" ry="10.5" fill="#8b5a2b"/>
-        <ellipse cx="35" cy="36" rx="13" ry="6.5" fill="#a8723e" opacity="0.55"/>
-        <!-- Cozy red scarf -->
-        <path d="M44 26 Q50 32 54 27" stroke="#b52b2b" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M45 29 L38 35" stroke="#b52b2b" stroke-width="3.5" stroke-linecap="round"/>
-        <circle cx="51" cy="31" r="2.3" fill="#f3c86a"/>
-        <!-- Front legs -->
-        <g class="tn-leg-front">
-          <path d="M46 39 L53 55" stroke="#6e421f" stroke-width="4" stroke-linecap="round"/>
-          <path d="M49 38 L58 53" stroke="#8b5a2b" stroke-width="4" stroke-linecap="round"/>
-        </g>
-        <!-- Neck & Head -->
-        <path d="M45 30 L52 17 L59 19 L53 33 Z" fill="#8b5a2b"/>
-        <ellipse cx="57" cy="18" rx="9" ry="7" fill="#9c6734"/>
-        <!-- Ear -->
-        <ellipse cx="50" cy="13" rx="3.8" ry="2.2" transform="rotate(-25 50 13)" fill="#75471f"/>
-        <!-- Antlers -->
-        <path d="M53 12 C51 6, 47 4, 44 2 M50 7 L46 8 M53 12 C56 5, 60 3, 63 1 M57 6 L61 7" stroke="#d8be86" stroke-width="2.2" stroke-linecap="round"/>
-        <!-- Eye -->
-        <circle cx="58" cy="16.5" r="1.4" fill="#231409"/>
-        <circle cx="58.4" cy="16" r="0.45" fill="#ffffff"/>
-        <!-- Glowing Red Nose -->
-        <circle cx="66" cy="19" r="3.2" fill="#e63946"/>
-        <circle cx="66" cy="19" r="5.5" fill="#e63946" opacity="0.25"/>
-      </svg>
-    `;
+    return `<img src="/images/svg/mission-map-advent-santa.svg" alt="Tuần lộc Tiệm Nhỏ" class="tn-reindeer-svg" draggable="false" onerror="this.src='images/svg/mission-map-advent-santa.svg'">`;
   }
 
   function initReindeerRunner() {
