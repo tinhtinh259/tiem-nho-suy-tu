@@ -26,7 +26,7 @@
         left: 0;
         right: 0;
         bottom: 6px;
-        height: 82px;
+        height: 182px;
         pointer-events: none;
         z-index: 9980;
         overflow: hidden;
@@ -36,13 +36,32 @@
         position: absolute;
         bottom: 4px;
         left: 0;
-        width: 116px;
-        height: 66px;
+        width: 78px;
+        height: 64px;
         pointer-events: auto;
         cursor: pointer;
         will-change: transform;
         user-select: none;
         -webkit-tap-highlight-color: transparent;
+      }
+
+      .tn-santa-arc {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 112px;
+        height: 64px;
+        pointer-events: none;
+        z-index: 9979;
+        will-change: transform;
+        opacity: 0.92;
+      }
+
+      .tn-santa-arc img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 6px 12px rgba(40, 22, 10, 0.22));
       }
 
       .tn-reindeer-body-wrap {
@@ -70,7 +89,6 @@
       .tn-reindeer-svg {
         width: 100%;
         height: 100%;
-        object-fit: contain;
         overflow: visible;
         filter: drop-shadow(0 4px 8px rgba(40, 22, 10, 0.22));
       }
@@ -141,8 +159,12 @@
           bottom: 4px;
         }
         .tn-reindeer-runner {
-          width: 88px;
+          width: 62px;
           height: 50px;
+        }
+        .tn-santa-arc {
+          width: 80px;
+          height: 46px;
         }
         .tn-reindeer-bubble {
           bottom: 54px;
@@ -151,14 +173,39 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .tn-reindeer-stage { display: none; }
+        .tn-reindeer-stage, .tn-santa-arc { display: none; }
       }
     `;
     document.head.appendChild(style);
   }
 
   function createReindeerSVG() {
-    return `<img src="/images/svg/mission-map-advent-santa.svg" alt="Tuần lộc Tiệm Nhỏ" class="tn-reindeer-svg" draggable="false" onerror="this.src='images/svg/mission-map-advent-santa.svg'">`;
+    return `
+      <svg class="tn-reindeer-svg" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g class="tn-leg-back">
+          <path d="M23 39 L16 55" stroke="#6e421f" stroke-width="4" stroke-linecap="round"/>
+          <path d="M27 39 L23 56" stroke="#8b5a2b" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <ellipse cx="15" cy="31" rx="4" ry="3" fill="#f7ebd9"/>
+        <ellipse cx="34" cy="34" rx="18" ry="10.5" fill="#8b5a2b"/>
+        <ellipse cx="35" cy="36" rx="13" ry="6.5" fill="#a8723e" opacity="0.55"/>
+        <path d="M44 26 Q50 32 54 27" stroke="#b52b2b" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M45 29 L38 35" stroke="#b52b2b" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="51" cy="31" r="2.3" fill="#f3c86a"/>
+        <g class="tn-leg-front">
+          <path d="M46 39 L53 55" stroke="#6e421f" stroke-width="4" stroke-linecap="round"/>
+          <path d="M49 38 L58 53" stroke="#8b5a2b" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <path d="M45 30 L52 17 L59 19 L53 33 Z" fill="#8b5a2b"/>
+        <ellipse cx="57" cy="18" rx="9" ry="7" fill="#9c6734"/>
+        <ellipse cx="50" cy="13" rx="3.8" ry="2.2" transform="rotate(-25 50 13)" fill="#75471f"/>
+        <path d="M53 12 C51 6, 47 4, 44 2 M50 7 L46 8 M53 12 C56 5, 60 3, 63 1 M57 6 L61 7" stroke="#d8be86" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="58" cy="16.5" r="1.4" fill="#231409"/>
+        <circle cx="58.4" cy="16" r="0.45" fill="#ffffff"/>
+        <circle cx="66" cy="19" r="3.2" fill="#e63946"/>
+        <circle cx="66" cy="19" r="5.5" fill="#e63946" opacity="0.25"/>
+      </svg>
+    `;
   }
 
   function initReindeerRunner() {
@@ -186,8 +233,15 @@
     stage.appendChild(runner);
     document.body.appendChild(stage);
 
+    // Santa bay theo vòng cung trên bầu trời
+    const santaEl = document.createElement("div");
+    santaEl.className = "tn-santa-arc";
+    santaEl.innerHTML = `<img src="/images/svg/mission-map-advent-santa.svg" alt="Ông già Noel bay vòng cung" draggable="false" onerror="this.src='images/svg/mission-map-advent-santa.svg'">`;
+    document.body.appendChild(santaEl);
+
     let x = -90;
     let dir = 1; // 1 = phải, -1 = trái
+    let santaProgress = 0;
     let lastTime = performance.now();
     let trailTimer = 0;
     let bubbleTimer = null;
@@ -239,6 +293,17 @@
 
       runner.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0) scaleX(${dir})`;
       bubble.style.transform = `translateX(-50%) scaleX(${dir})`;
+
+      // Cập nhật Santa bay theo vòng cung parabol
+      santaProgress = (santaProgress + dt * 0.085) % 1;
+      const vw = window.innerWidth;
+      const sx = -130 + santaProgress * (vw + 260);
+      const baseTop = vw <= 640 ? 96 : 118;
+      const arcHeight = vw <= 640 ? 48 : 78;
+      const norm = santaProgress * 2 - 1; // -1 .. 1
+      const sy = baseTop - arcHeight * (1 - norm * norm);
+      const tilt = norm * 14;
+      santaEl.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg)`;
 
       trailTimer += dt;
       if (trailTimer >= 0.24) {
