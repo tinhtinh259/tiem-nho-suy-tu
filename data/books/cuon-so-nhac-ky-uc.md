@@ -81,7 +81,11 @@ height: 212
 
 > "Không có gì làm khó được em, vì những chuyện khó em không có làm."
 
->
+> "10% tự lập, 90% tr ơi đ má"
+
+> "Mình là cáo, cáo tôi cai"
+
+> "Đường tình duyên thì mình hậu đậu, đường ăn nhậu thì đô nửa lon."
 
 ## GHI CHÉP IV • CHÂN LÝ TỐI THƯỢNG
 
@@ -98,3 +102,5 @@ height: 212
 > "Chỉ cần bạn vô dụng thì chẳng ai có thể lợi dụng được bạn."
 
 > "Duyên phận là quyển sách, lật mà không để ý sẽ bỏ lỡ mất còn đọc mà quá chăm chú sẽ rơi lệ..."
+
+> "Tâm hồn muốn vươn ra biển cả, nhưng ví tiền chỉ đủ tới quán cafe."
