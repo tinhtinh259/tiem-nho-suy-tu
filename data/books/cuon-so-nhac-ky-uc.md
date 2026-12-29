@@ -1,25 +1,26 @@
 ---
 id: vol-1
-isStandalone: false
-title: "Mua Nụ Cười Của Bạn"
-author: "Chân Lý Vô Tri • Tiệm Nhỏ sưu tầm"
-songTitle: "Veda Mektubu"
-songArtist: "Original Soundtrack"
+title: Tre già măng mọc, đọc cho vui thôi
+author: Chân Lý Vô Tri • Tiệm Nhỏ sưu tầm
+tagAlias: Nghe thì vô tri mà ngẫm lại cũng... đúng phết
 tagId: "@TiemNho_ChanLy"
-tagAlias: "Nghe thì vô tri mà ngẫm lại cũng... đúng phết"
-duration: "03:45"
+songTitle: Veda Mektubu
+songArtist: Original Soundtrack
+duration: 03:45
 audioSrc: audio/veda-mektubu-original-soundtrack.mp3
-secretNote: "Sông sâu tĩnh lặng, lương thấp hay cười. Chúc bạn đọc xong vẫn giữ được vẻ điềm tĩnh này."
+secretNote: >-
+  Sông sâu tĩnh lặng, lương thấp hay cười. Chúc bạn đọc xong vẫn giữ được vẻ
+  điềm tĩnh này.
+isStandalone: false
 color: "#422817"
 spineColor: "#2b1a0e"
 band: "#d8be86"
 label: "#faecd2"
-ornament: "✦"
+ornament: ✦
 imprintText: "2026"
 width: 36
 height: 212
 ---
-
 ## GHI CHÉP I • QUY LUẬT TỰ NHIÊN
 
 > "Sau cơn mưa, thì mọi thứ đều ướt."
@@ -37,6 +38,8 @@ height: 212
 > "Người khôn ăn nói giữa chừng, người dại đang nói nửa chừng thì quên."
 
 > "Càng lớn càng nhận ra, mình không còn nhỏ nữa."
+
+> "Thời gian lặng lẽ trôi êm. Ban ngày trời sáng, ban đêm tối hù."
 
 ## GHI CHÉP II • NHÂN SINH QUAN
 
@@ -68,14 +71,30 @@ height: 212
 
 > "Mấy ai bình thường khi điên."
 
+> "Nắng chiếu tới ai thì người đó đen."
+
+> "Trên đời có 2 kiểu người. Kiểu đầu tiên là kiểu người thứ nhất, kiểu còn lại là kiểu thứ hai."
+
+> "Nhát dao đau nhất không đến từ kẻ thù, mà đến từ con dao."
+
+> "Nắng chiếu lung linh lên da mình. Mình có né mình cũng sẽ bị đen."
+
+> "Không có gì làm khó được em, vì những chuyện khó em không có làm."
+
+>
+
 ## GHI CHÉP IV • CHÂN LÝ TỐI THƯỢNG
 
 > "Một chữ là thầy, nữa chữ là th."
 
 > "1 cây làm chẳng nên non, 3 cây chụm lại chính là 3 cây."
 
+> "Một nữa ổ bánh mì thì vẫn là bánh mì, nhưng một nữa sự thật thì không phải bánh mì"
+
 > "Họ hứa cho bạn cả thế giới à? Vậy chúng tôi sẽ sống ở đâu hả?"
 
 > "Sông sâu tĩnh lặng, lương thấp hay cười."
 
 > "Chỉ cần bạn vô dụng thì chẳng ai có thể lợi dụng được bạn."
+
+> "Duyên phận là quyển sách, lật mà không để ý sẽ bỏ lỡ mất còn đọc mà quá chăm chú sẽ rơi lệ..."
