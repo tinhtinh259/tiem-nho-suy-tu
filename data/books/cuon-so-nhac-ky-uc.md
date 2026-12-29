@@ -1,6 +1,6 @@
 ---
 id: vol-1
-title: Tre già măng mọc, đọc cho vui thôi
+title: Đọc cho vui
 author: Chân Lý Vô Tri • Tiệm Nhỏ sưu tầm
 tagAlias: Nghe thì vô tri mà ngẫm lại cũng... đúng phết
 tagId: "@TiemNho_ChanLy"
