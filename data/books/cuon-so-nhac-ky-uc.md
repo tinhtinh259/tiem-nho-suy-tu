@@ -1,13 +1,13 @@
 ---
 id: vol-1
-title: Tre già măng mọc, đọc cho vui thôi
+title: Tạp hóa câu đùa
 author: Chân Lý Vô Tri • Tiệm Nhỏ sưu tầm
 tagAlias: Nghe thì vô tri mà ngẫm lại cũng... đúng phết
 tagId: "@TiemNho_ChanLy"
 songTitle: Veda Mektubu
 songArtist: Original Soundtrack
 duration: 03:45
-audioSrc: audio/veda-mektubu-original-soundtrack.mp3
+audioSrc: audio/lofi.mp3
 secretNote: >-
   Sông sâu tĩnh lặng, lương thấp hay cười. Chúc bạn đọc xong vẫn giữ được vẻ
   điềm tĩnh này.
