@@ -114,3 +114,5 @@ height: 212
 > "Duyên phận là quyển sách, lật mà không để ý sẽ bỏ lỡ mất còn đọc mà quá chăm chú sẽ rơi lệ..."
 
 > "Tâm hồn muốn vươn ra biển cả, nhưng ví tiền chỉ đủ tới quán cafe."
+
+> "Hãy làm việc chăm chỉ, rồi một ngày nào đó sếp của bạn sẽ mua được chiếc xe hơi mà ông ấy thích."
