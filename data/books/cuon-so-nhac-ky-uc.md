@@ -87,6 +87,16 @@ height: 212
 
 > "Đường tình duyên thì mình hậu đậu, đường ăn nhậu thì đô nửa lon."
 
+> "Lúc nhỏ nghịch đất nghịch cát, lớn lên toàn nghịch cảnh."
+
+> "Giang hồ hiểm ác, không bằng mạng lag thất thường."
+
+> "Cái gì dễ thì không đáng làm, cái gì khó thì cũng không làm được!"
+
+> "Tiền đi có nhớ ví không? Ví thì mòn mỏi trông mong tiền về."
+
+> "Tình yêu không có lỗi, lỗi là tại cái nết của người yêu."
+
 ## GHI CHÉP IV • CHÂN LÝ TỐI THƯỢNG
 
 > "Một chữ là thầy, nữa chữ là th."
