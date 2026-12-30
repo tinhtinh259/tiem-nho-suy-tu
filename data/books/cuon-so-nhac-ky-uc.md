@@ -4,7 +4,7 @@ title: Tạp hóa câu đùa
 author: Chân Lý Vô Tri • Tiệm Nhỏ sưu tầm
 tagAlias: Nghe thì vô tri mà ngẫm lại cũng... đúng phết
 tagId: "@TiemNho_ChanLy"
-songTitle: Veda Mektubu
+songTitle: Nhạc Lofi
 songArtist: Original Soundtrack
 duration: 03:45
 audioSrc: audio/lofi.mp3
